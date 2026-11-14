@@ -12,10 +12,14 @@ import {
   AlertOctagon,
   Sparkles,
   ShieldCheck,
-  Check
+  Check,
+  Play,
+  Film
 } from 'lucide-react';
 import SafeRouteMap from './SafeRouteMap';
 import SosInterface from './SosInterface';
+import AutomaticSosSection from './AutomaticSosSection';
+import Smartwatch3DShowcase from './Smartwatch3DShowcase';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -31,19 +35,22 @@ export default function CinematicStage() {
   const heroRimLightRef = useRef(null);
   const scrollPromptRef = useRef(null);
 
-  // Scene 2 refs (Product Macro Reveal)
+  // Scene 2 & 3 refs (Vizcom-Inspired 3D Smartwatch Showcase)
   const productLayerRef = useRef(null);
-  const productImgContainerRef = useRef(null);
-  const productImgRef = useRef(null);
-  const productGlowRef = useRef(null);
-  const radarRingRef = useRef(null);
-  const lightSweepRef = useRef(null);
-  const watchMiniTraceRef = useRef(null);
+  const cameraRigRef = useRef(null);
+  const watchChassisRef = useRef(null);
+  const shadowRef = useRef(null);
+  const screenStandbyRef = useRef(null);
+  const screenRouteRef = useRef(null);
+  const screenSosRef = useRef(null);
 
   // Scene 4 refs (Red Emergency States)
   const watchSosGlowRef = useRef(null);
-  const watchSosPulseRingRef = useRef(null);
-  const watchEmergencyFaceRef = useRef(null);
+
+  // Smartwatch Interactive Display & Camera State
+  const [watchDisplayMode, setWatchDisplayMode] = useState('standby'); // 'standby' | 'route' | 'sos'
+  const [isCloseUp, setIsCloseUp] = useState(false);
+  const [selectedRoute, setSelectedRoute] = useState(0); // 0: safe, 1: fast
 
   // Annotation card refs
   const annoGpsRef = useRef(null);
@@ -54,21 +61,26 @@ export default function CinematicStage() {
   // Scene 3 refs (Safe Route Map)
   const mapLayerRef = useRef(null);
 
-  // Scene 4 refs (SOS Interface)
+  // Scene 4 refs (Manual SOS Interface)
   const sosLayerRef = useRef(null);
 
-  // Scene 5 refs (Final Safe Arrival Resolution)
+  // Scene 5 refs (New Dedicated Automatic SOS Protocol Section)
+  const autoSosLayerRef = useRef(null);
+  const [autoSosScrollStep, setAutoSosScrollStep] = useState(0);
+
+  // Scene 6 refs (Final Safe Arrival Resolution)
   const safeArrivalLayerRef = useRef(null);
   const safeArrivalWrapperRef = useRef(null);
   const safeArrivalContentRef = useRef(null);
 
-  // Interactive Stage tracking (0: Hero, 1: Macro Reveal, 2: Safe Route Map, 3: SOS, 4: Safe Arrival)
+  // Interactive Stage tracking (0: Hero, 1: Macro Reveal, 2: Map, 3: Manual SOS, 4: Auto SOS, 5: Safe Arrival)
   const [activeStage, setActiveStage] = useState(0);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isMobile = window.innerWidth < 768;
-    const scrollDistance = isMobile ? '+=7500' : '+=12500';
+    // Calibrated scroll distance: 5000px touch mobile vs 8000px desktop wheel for natural pacing
+    const scrollDistance = isMobile ? '+=5000' : '+=8000';
 
     ScrollTrigger.config({ ignoreMobileResize: true });
 
@@ -79,28 +91,47 @@ export default function CinematicStage() {
           trigger: containerRef.current,
           pin: viewportRef.current,
           start: 'top top',
-          end: scrollDistance, // Calibrated distance for mobile touch vs desktop wheel
-          scrub: prefersReducedMotion ? false : 1.2,
+          end: scrollDistance,
+          scrub: prefersReducedMotion ? false : 1.0,
           anticipatePin: 1,
           onUpdate: (self) => {
             const p = self.progress;
-            if (p < 0.18) {
-              setActiveStage(0); // Hero
-            } else if (p < 0.38) {
-              setActiveStage(1); // Wearable Macro
-            } else if (p < 0.58) {
-              setActiveStage(2); // Safe Route Map
-            } else if (p < 0.80) {
-              setActiveStage(3); // Intelligent SOS
+            if (p < 0.16) {
+              setActiveStage(0); // Stage 0: Hero Journey (0.00 -> 0.16)
+              setWatchDisplayMode('standby');
+              setIsCloseUp(false);
+            } else if (p < 0.36) {
+              setActiveStage(1); // Stage 1: 3D Smartwatch Showcase & Hardware Annotations (0.16 -> 0.36)
+              if (p < 0.28) {
+                setWatchDisplayMode('standby');
+                setIsCloseUp(false);
+              } else {
+                setWatchDisplayMode('route');
+                setIsCloseUp(true);
+              }
+            } else if (p < 0.54) {
+              setActiveStage(2); // Stage 2: Safe Route Map & Route Comparison (0.36 -> 0.54)
+              setWatchDisplayMode('route');
+              setIsCloseUp(true);
+            } else if (p < 0.74) {
+              setActiveStage(3); // Stage 3: Manual SOS Activation (0.54 -> 0.74)
+              setWatchDisplayMode('sos');
+              setIsCloseUp(true);
+            } else if (p < 0.90) {
+              setActiveStage(4); // Stage 4: Automatic SOS Protocol (0.74 -> 0.90)
+              // Map p (0.74 -> 0.88) to 5 simulation steps (0..4)
+              const subProgress = Math.min(1, Math.max(0, (p - 0.74) / 0.14));
+              const step = Math.min(4, Math.floor(subProgress * 5));
+              setAutoSosScrollStep(step);
             } else {
-              setActiveStage(4); // Safe Arrival
+              setActiveStage(5); // Stage 5: Confident Safe Arrival (0.90 -> 1.00)
             }
           },
         },
       });
 
       if (prefersReducedMotion) {
-        // Reduced Motion static fallback: gentle fades without 3D camera zooming
+        // Reduced Motion static fallback: gentle sequential fades without 3D camera zooming
         masterTl
           .to(heroContentRef.current, { opacity: 0, duration: 1 })
           .to(heroLayerRef.current, { opacity: 0, duration: 1 })
@@ -115,348 +146,257 @@ export default function CinematicStage() {
             opacity: 0,
             duration: 1,
           })
-          .to(mapLayerRef.current, {
-            opacity: 1,
-            duration: 1,
-            onStart: () => {
-              if (mapLayerRef.current) mapLayerRef.current.classList.add('interactive');
-            }
-          })
-          .to(mapLayerRef.current, {
-            opacity: 0,
-            duration: 1,
-            onStart: () => {
-              if (mapLayerRef.current) mapLayerRef.current.classList.remove('interactive');
-            }
-          })
-          .to(sosLayerRef.current, {
-            opacity: 1,
-            duration: 1,
-            onStart: () => {
-              if (sosLayerRef.current) sosLayerRef.current.classList.add('interactive');
-            }
-          })
-          .to(sosLayerRef.current, {
-            opacity: 0,
-            duration: 1,
-            onStart: () => {
-              if (sosLayerRef.current) sosLayerRef.current.classList.remove('interactive');
-            }
-          })
-          .to(safeArrivalLayerRef.current, {
-            opacity: 1,
-            duration: 1,
-            onStart: () => {
-              if (safeArrivalLayerRef.current) safeArrivalLayerRef.current.classList.add('interactive');
-            }
-          });
+          .to(mapLayerRef.current, { opacity: 1, duration: 1 })
+          .to(mapLayerRef.current, { opacity: 0, duration: 1 })
+          .to(sosLayerRef.current, { opacity: 1, duration: 1 })
+          .to(sosLayerRef.current, { opacity: 0, duration: 1 })
+          .to(autoSosLayerRef.current, { opacity: 1, duration: 1 })
+          .to(autoSosLayerRef.current, { opacity: 0, duration: 1 })
+          .to(safeArrivalLayerRef.current, { opacity: 1, duration: 1 });
         return;
       }
 
       // ====================================================================
-      // MASTER VIZCOM-STYLE CINEMATIC SCRUB TIMELINE (Complete 5-Act Odyssey)
+      // MASTER VIZCOM-STYLE CINEMATIC SCRUB TIMELINE (Calibrated 6-Act Odyssey)
       // ====================================================================
 
       masterTl
         // ------------------------------------------------------------------
-        // STAGE 1: Hero Scene subtle drift & text fadeout (0.00 -> 0.12)
+        // ACT 1: Hero Scene subtle drift & text fadeout (0.00 -> 0.16)
         // ------------------------------------------------------------------
         .addLabel('heroStart', 0)
         .to(heroContentRef.current, {
-          x: -120,
+          x: -70,
           opacity: 0,
           ease: 'power2.in',
-          duration: 0.12,
-        }, 'heroStart')
+          duration: 0.08,
+        }, 'heroStart+=0.06')
         .to(scrollPromptRef.current, {
           opacity: 0,
           y: 20,
-          duration: 0.08,
-        }, 'heroStart')
+          duration: 0.06,
+        }, 'heroStart+=0.04')
 
-        // ------------------------------------------------------------------
-        // STAGE 2A: Camera Push-In toward the character's wrist (0.05 -> 0.20)
-        // Natural push-in toward wrist (57.5% X, 69% Y) without pixelating the wide shot
-        // ------------------------------------------------------------------
-        .addLabel('wristZoom', 0.05)
+        // Camera Push-In toward the character's wrist (0.06 -> 0.16)
+        .addLabel('wristZoom', 0.06)
         .to(heroWrapperRef.current, {
-          scale: 2.25,
-          xPercent: -4,
-          yPercent: -7,
+          scale: 1.95,
+          xPercent: -3,
+          yPercent: -5,
           ease: 'power2.inOut',
-          duration: 0.16,
+          duration: 0.10,
         }, 'wristZoom')
         .to(heroVignetteRef.current, {
           opacity: 0.85,
           ease: 'power2.in',
-          duration: 0.14,
+          duration: 0.08,
         }, 'wristZoom+=0.02')
         .to(heroRimLightRef.current, {
           opacity: 1,
-          scale: 1.3,
+          scale: 1.25,
           ease: 'power2.out',
-          duration: 0.14,
-        }, 'wristZoom+=0.03')
+          duration: 0.08,
+        }, 'wristZoom+=0.02')
 
         // ------------------------------------------------------------------
-        // STAGE 2B: Seamless Cross-Fade into Crisp 2K Macro Product Reveal (0.11 -> 0.24)
-        // Crossfades into the ultra-detailed product close-up matching wrist trajectory
+        // ACT 2: Seamless Cross-Fade into 3D Floating Smartwatch Reveal (0.16 -> 0.36)
         // ------------------------------------------------------------------
-        .addLabel('macroReveal', 0.11)
+        .addLabel('macroReveal', 0.16)
         .to(heroLayerRef.current, {
           opacity: 0,
-          duration: 0.10,
+          duration: 0.05,
           ease: 'power1.inOut',
         }, 'macroReveal')
         .fromTo(productLayerRef.current, 
-          { opacity: 0, scale: 0.76 },
-          { 
-            opacity: 1, 
-            scale: 1, 
-            duration: 0.13, 
-            ease: 'power2.out',
-            onStart: () => {
-              if (productLayerRef.current) productLayerRef.current.classList.add('interactive');
-            },
-            onReverseComplete: () => {
-              if (productLayerRef.current) productLayerRef.current.classList.remove('interactive');
-            }
-          }, 
-          'macroReveal+=0.01'
+          { opacity: 0, scale: 0.94 },
+          { opacity: 1, scale: 1, duration: 0.05, ease: 'power2.out' }, 
+          'macroReveal'
         )
-        .fromTo(productGlowRef.current,
-          { scale: 0.7, opacity: 0 },
-          { scale: 1.15, opacity: 0.8, duration: 0.13, ease: 'power2.out' },
-          'macroReveal+=0.02'
+        // Ensure starting three-quarter scale
+        .fromTo(cameraRigRef.current,
+          { scale: 0.94 },
+          { scale: 1, duration: 0.05, ease: 'power2.out' },
+          'macroReveal'
         )
-        .fromTo(radarRingRef.current,
-          { scale: 0.6, opacity: 0 },
-          { scale: 1, opacity: 0.9, duration: 0.13, ease: 'back.out(1.4)' },
-          'macroReveal+=0.03'
+
+        // Hardware Feature Annotations (Fade in at 0.20, hold readable until 0.28)
+        .addLabel('annotations', 0.20)
+        .fromTo(annoGpsRef.current,
+          { opacity: 0, y: 20 },
+          { opacity: 1, y: 0, duration: 0.04, ease: 'power2.out' },
+          'annotations'
         )
-        .fromTo(lightSweepRef.current,
-          { xPercent: -150, opacity: 0.8 },
-          { xPercent: 180, opacity: 0, duration: 0.13, ease: 'power2.inOut' },
-          'macroReveal+=0.04'
+        .fromTo(annoSosRef.current,
+          { opacity: 0, y: 20 },
+          { opacity: 1, y: 0, duration: 0.04, ease: 'power2.out' },
+          'annotations+=0.01'
+        )
+        .fromTo(annoSensorsRef.current,
+          { opacity: 0, y: 20 },
+          { opacity: 1, y: 0, duration: 0.04, ease: 'power2.out' },
+          'annotations+=0.02'
+        )
+        .fromTo(annoHapticsRef.current,
+          { opacity: 0, y: 20 },
+          { opacity: 1, y: 0, duration: 0.04, ease: 'power2.out' },
+          'annotations+=0.03'
         )
 
         // ------------------------------------------------------------------
-        // STAGE 2C: Hardware Feature Annotations Sequenced (0.26 -> 0.36)
+        // ACT 2B: Sharp Close-Up Transition & Route Interface Morph (0.28 -> 0.36)
+        // Approaching the watch! Camera zooms in sharply into the watch display,
+        // specular light sweep glides across the sapphire crystal, and the
+        // display animates from normal screen to Safe Route / Fast Route interface!
         // ------------------------------------------------------------------
-        .addLabel('annotations', 0.26)
-        .to(annoGpsRef.current, { opacity: 1, y: 0, duration: 0.06, ease: 'back.out(1.4)' }, 'annotations')
-        .to(annoSosRef.current, { opacity: 1, y: 0, duration: 0.06, ease: 'back.out(1.4)' }, 'annotations+=0.02')
-        .to(annoSensorsRef.current, { opacity: 1, y: 0, duration: 0.06, ease: 'back.out(1.4)' }, 'annotations+=0.04')
-        .to(annoHapticsRef.current, { opacity: 1, y: 0, duration: 0.06, ease: 'back.out(1.4)' }, 'annotations+=0.06')
-
-        // ------------------------------------------------------------------
-        // STAGE 3A: Watch Anchor Focus & Display Tracing Path (0.34 -> 0.42)
-        // ------------------------------------------------------------------
-        .addLabel('watchDisplayTrace', 0.34)
+        .addLabel('closeUpApproach', 0.28)
         .to([annoGpsRef.current, annoSosRef.current, annoSensorsRef.current, annoHapticsRef.current], {
           opacity: 0,
-          y: -25,
-          stagger: 0.02,
-          duration: 0.06,
+          y: -15,
+          stagger: 0.01,
+          duration: 0.03,
           ease: 'power2.in',
-        }, 'watchDisplayTrace')
-        .fromTo(watchMiniTraceRef.current,
-          { opacity: 0, scale: 0.7 },
-          { opacity: 1, scale: 1.15, duration: 0.08, ease: 'power2.out' },
-          'watchDisplayTrace+=0.02'
-        )
-        .to(radarRingRef.current, {
-          scale: 1.35,
-          borderColor: 'rgba(52, 211, 153, 0.7)',
-          duration: 0.08,
-        }, 'watchDisplayTrace+=0.02')
-
-        // ------------------------------------------------------------------
-        // STAGE 3B: Display Expansion into Navigation Map (0.40 -> 0.54)
-        // ------------------------------------------------------------------
-        .addLabel('mapExpansion', 0.40)
-        .to(watchMiniTraceRef.current, {
-          opacity: 0,
-          scale: 1.5,
+        }, 'closeUpApproach')
+        // Sharp Macro Camera Push-In toward OLED Display (47.24% X, 44.80% Y)
+        .to(cameraRigRef.current, {
+          scale: isMobile ? 1.55 : 2.15,
+          transformOrigin: '47.24% 44.80%',
           duration: 0.06,
-        }, 'mapExpansion')
-        .to(productImgContainerRef.current, {
-          scale: 0.88,
-          opacity: 0.3,
-          duration: 0.12,
-          ease: 'power2.out',
-        }, 'mapExpansion')
-        .fromTo(mapLayerRef.current,
-          { opacity: 0, scale: 0.28, y: 30, filter: 'brightness(1.8) contrast(1.3)' },
-          { 
-            opacity: 1, 
-            scale: 1, 
-            y: 0,
-            filter: 'brightness(1) contrast(1)',
-            duration: 0.14, 
-            ease: 'power3.out',
-            onStart: () => {
-              if (mapLayerRef.current) mapLayerRef.current.classList.add('interactive');
-            },
-            onReverseComplete: () => {
-              if (mapLayerRef.current) mapLayerRef.current.classList.remove('interactive');
-            }
-          },
-          'mapExpansion+=0.02'
-        )
-        .fromTo('.map-path-safe',
-          { strokeDashoffset: 1200, strokeDasharray: 1200 },
-          { strokeDashoffset: 0, duration: 0.12, ease: 'power2.out' },
-          'mapExpansion+=0.06'
-        )
-        .fromTo('.map-path-fast',
-          { strokeDashoffset: 1000, strokeDasharray: 1000 },
-          { strokeDashoffset: 0, duration: 0.12, ease: 'power2.out' },
-          'mapExpansion+=0.08'
-        )
-
-        // ------------------------------------------------------------------
-        // STAGE 4A: Map Collapses toward Watch Display (0.54 -> 0.62)
-        // Navigation route fades; camera refocuses sharply on the watch
-        // ------------------------------------------------------------------
-        .addLabel('mapCollapse', 0.54)
-        .to(['.map-path-safe', '.map-path-fast'], {
-          opacity: 0,
-          duration: 0.06,
-        }, 'mapCollapse')
-        .to(mapLayerRef.current, {
-          opacity: 0,
-          scale: 0.24,
-          y: 35,
-          duration: 0.1,
-          ease: 'power2.in',
-          onStart: () => {
-            if (mapLayerRef.current) mapLayerRef.current.classList.remove('interactive');
-          },
-          onReverseComplete: () => {
-            if (mapLayerRef.current) mapLayerRef.current.classList.add('interactive');
-          }
-        }, 'mapCollapse+=0.02')
-        .to(productImgContainerRef.current, {
-          scale: 1,
-          opacity: 1,
-          duration: 0.12,
-          ease: 'power2.out',
-        }, 'mapCollapse+=0.03')
-
-        // ------------------------------------------------------------------
-        // STAGE 4B: Watch Display Shifts to Crimson Emergency State (0.60 -> 0.70)
-        // Restrained red ring, OLED emergency interface, and subtle outward pulse
-        // ------------------------------------------------------------------
-        .addLabel('sosTrigger', 0.60)
-        .to(productGlowRef.current, {
-          opacity: 0,
-          duration: 0.08,
-        }, 'sosTrigger')
-        .fromTo(watchSosGlowRef.current,
-          { opacity: 0, scale: 0.8 },
-          { opacity: 0.95, scale: 1.15, duration: 0.12, ease: 'power2.out' },
-          'sosTrigger+=0.02'
-        )
-        .fromTo(watchEmergencyFaceRef.current,
-          { opacity: 0, scale: 0.85 },
-          { opacity: 1, scale: 1, duration: 0.1, ease: 'back.out(1.2)' },
-          'sosTrigger+=0.03'
-        )
-        .fromTo(watchSosPulseRingRef.current,
-          { opacity: 0.9, scale: 0.96 },
-          { opacity: 0, scale: 1.45, duration: 0.14, ease: 'power1.out' },
-          'sosTrigger+=0.04'
-        )
-
-        // ------------------------------------------------------------------
-        // STAGE 4C: Floating Emergency Alert Card & Timeline Slide-In (0.68 -> 0.78)
-        // Keep watch crisp and visible without blurring during alert card reveal
-        // ------------------------------------------------------------------
-        .addLabel('sosCardReveal', 0.68)
-        .to(productImgContainerRef.current, {
-          scale: 0.92,
-          opacity: 0.7,
-          filter: 'brightness(0.85)',
-          duration: 0.12,
-        }, 'sosCardReveal')
-        .fromTo(sosLayerRef.current,
-          { opacity: 0, scale: 0.88, y: 35 },
-          { 
-            opacity: 1, 
-            scale: 1, 
-            y: 0, 
-            duration: 0.14, 
-            ease: 'power3.out',
-            onStart: () => {
-              if (sosLayerRef.current) sosLayerRef.current.classList.add('interactive');
-            },
-            onReverseComplete: () => {
-              if (sosLayerRef.current) sosLayerRef.current.classList.remove('interactive');
-            }
-          },
-          'sosCardReveal+=0.02'
-        )
-
-        // ------------------------------------------------------------------
-        // STAGE 5A: Emergency Card Fades & Red Calms (0.78 -> 0.86)
-        // ------------------------------------------------------------------
-        .addLabel('safeArrivalTransition', 0.78)
-        .to(sosLayerRef.current, {
+          ease: 'power2.inOut',
+        }, 'closeUpApproach')
+        // Watch Display Morphs: Standby Screen crossfades into Safe Route HUD
+        .to(screenStandbyRef.current, {
           opacity: 0,
           scale: 0.92,
-          y: -30,
-          duration: 0.1,
+          duration: 0.03,
           ease: 'power2.in',
-          onStart: () => {
-            if (sosLayerRef.current) sosLayerRef.current.classList.remove('interactive');
-          },
-          onReverseComplete: () => {
-            if (sosLayerRef.current) sosLayerRef.current.classList.add('interactive');
-          }
-        }, 'safeArrivalTransition')
-        .to(watchSosGlowRef.current, {
-          opacity: 0,
-          duration: 0.1,
-        }, 'safeArrivalTransition')
-        .to(watchEmergencyFaceRef.current, {
-          opacity: 0,
-          duration: 0.1,
-        }, 'safeArrivalTransition')
+        }, 'closeUpApproach+=0.01')
+        .fromTo(screenRouteRef.current,
+          { opacity: 0, scale: 0.94 },
+          { opacity: 1, scale: 1, duration: 0.04, ease: 'power2.out' },
+          'closeUpApproach+=0.02'
+        )
+
+        // ------------------------------------------------------------------
+        // ACT 3: Display Expansion into Navigation Map (0.36 -> 0.54)
+        // ------------------------------------------------------------------
+        .addLabel('mapExpansion', 0.36)
         .to(productLayerRef.current, {
           opacity: 0,
-          duration: 0.1,
-        }, 'safeArrivalTransition+=0.02')
+          duration: 0.04,
+          ease: 'power2.in',
+        }, 'mapExpansion')
+        .fromTo(mapLayerRef.current,
+          { opacity: 0, scale: 0.92, y: 20, filter: 'brightness(1.4)' },
+          { opacity: 1, scale: 1, y: 0, filter: 'brightness(1)', duration: 0.05, ease: 'power3.out' },
+          'mapExpansion+=0.01'
+        )
+        .fromTo('.map-path-safe',
+          { strokeDashoffset: 1200, strokeDasharray: 1200, opacity: 1 },
+          { strokeDashoffset: 0, duration: 0.05, ease: 'power2.out' },
+          'mapExpansion+=0.03'
+        )
+        .fromTo('.map-path-fast',
+          { strokeDashoffset: 1000, strokeDasharray: 1000, opacity: 1 },
+          { strokeDashoffset: 0, duration: 0.05, ease: 'power2.out' },
+          'mapExpansion+=0.04'
+        )
+
+        // Map Collapses back to Watch Close-Up (0.50 -> 0.54)
+        .addLabel('mapCollapse', 0.50)
+        .to(mapLayerRef.current, {
+          opacity: 0,
+          scale: 0.92,
+          y: 15,
+          duration: 0.04,
+          ease: 'power2.in',
+        }, 'mapCollapse')
+        .to(productLayerRef.current, {
+          opacity: 1,
+          duration: 0.04,
+          ease: 'power2.out',
+        }, 'mapCollapse+=0.01')
 
         // ------------------------------------------------------------------
-        // STAGE 5B: Full Safe Arrival Resolution Scene (0.84 -> 1.00)
-        // Camera pulls back to reveal the same woman walking securely into the warm plaza
+        // ACT 4: Watch Display Shifts to Crimson Emergency State (0.54 -> 0.74)
         // ------------------------------------------------------------------
-        .addLabel('safeArrivalScene', 0.84)
+        .addLabel('sosTrigger', 0.54)
+        // Morph watch display from Route to Crimson SOS Interface
+        .to(screenRouteRef.current, {
+          opacity: 0,
+          scale: 0.94,
+          duration: 0.03,
+        }, 'sosTrigger')
+        .fromTo(screenSosRef.current,
+          { opacity: 0, scale: 0.92 },
+          { opacity: 1, scale: 1, duration: 0.04, ease: 'back.out(1.2)' },
+          'sosTrigger+=0.01'
+        )
+        .fromTo(watchSosGlowRef.current,
+          { opacity: 0, scale: 0.8 },
+          { opacity: 0.95, scale: 1.15, duration: 0.04, ease: 'power2.out' },
+          'sosTrigger'
+        )
+
+        // Floating Manual Emergency Alert Card Slide-In (0.60 -> 0.70 interactive hold)
+        .addLabel('sosCardReveal', 0.60)
+        .fromTo(sosLayerRef.current,
+          { opacity: 0, scale: 0.92, y: 20 },
+          { opacity: 1, scale: 1, y: 0, duration: 0.04, ease: 'power3.out' },
+          'sosCardReveal'
+        )
+
+        // Manual SOS layer fades out (0.70 -> 0.74)
+        .addLabel('sosCollapse', 0.70)
+        .to(sosLayerRef.current, {
+          opacity: 0,
+          scale: 0.94,
+          y: -15,
+          duration: 0.04,
+          ease: 'power2.in',
+        }, 'sosCollapse')
+        .to(productLayerRef.current, {
+          opacity: 0,
+          duration: 0.03,
+        }, 'sosCollapse+=0.01')
+
+        // ------------------------------------------------------------------
+        // ACT 5: Dedicated Automatic SOS Section Reveal (0.74 -> 0.90)
+        // ------------------------------------------------------------------
+        .addLabel('autoSosReveal', 0.74)
+        .fromTo(autoSosLayerRef.current,
+          { opacity: 0, scale: 0.92, y: 20 },
+          { opacity: 1, scale: 1, y: 0, duration: 0.04, ease: 'power3.out' },
+          'autoSosReveal'
+        )
+
+        // Automatic SOS layer fades out (0.86 -> 0.90)
+        .addLabel('autoSosCollapse', 0.86)
+        .to(autoSosLayerRef.current, {
+          opacity: 0,
+          scale: 0.94,
+          y: -15,
+          duration: 0.04,
+          ease: 'power2.in',
+        }, 'autoSosCollapse')
+
+        // ------------------------------------------------------------------
+        // ACT 6: Full Safe Arrival Resolution Scene (0.90 -> 1.00)
+        // ------------------------------------------------------------------
+        .addLabel('safeArrivalScene', 0.90)
         .fromTo(safeArrivalLayerRef.current,
           { opacity: 0 },
-          { 
-            opacity: 1, 
-            duration: 0.14, 
-            ease: 'power2.out',
-            onStart: () => {
-              if (safeArrivalLayerRef.current) safeArrivalLayerRef.current.classList.add('interactive');
-            },
-            onReverseComplete: () => {
-              if (safeArrivalLayerRef.current) safeArrivalLayerRef.current.classList.remove('interactive');
-            }
-          },
+          { opacity: 1, duration: 0.05, ease: 'power2.out' },
           'safeArrivalScene'
         )
         .fromTo(safeArrivalWrapperRef.current,
-          { scale: 1.08, xPercent: -2 },
-          { scale: 1, xPercent: 0, duration: 0.16, ease: 'power2.out' },
+          { scale: 1.06, xPercent: -2 },
+          { scale: 1, xPercent: 0, duration: 0.06, ease: 'power2.out' },
           'safeArrivalScene'
         )
         .fromTo(safeArrivalContentRef.current,
-          { opacity: 0, x: -50 },
-          { opacity: 1, x: 0, duration: 0.14, ease: 'power3.out' },
-          'safeArrivalScene+=0.04'
+          { opacity: 0, x: -40 },
+          { opacity: 1, x: 0, duration: 0.05, ease: 'power3.out' },
+          'safeArrivalScene+=0.01'
         );
 
     }, containerRef);
@@ -464,22 +404,66 @@ export default function CinematicStage() {
     return () => ctx.revert();
   }, []);
 
-  // Scrub dot click navigation across all 5 stages (responsive calculation)
+  const handleToggleCloseUp = () => {
+    setIsCloseUp(prev => {
+      const next = !prev;
+      if (cameraRigRef.current) {
+        gsap.to(cameraRigRef.current, {
+          scale: next ? (window.innerWidth < 768 ? 1.55 : 2.15) : 1,
+          transformOrigin: '47.24% 44.80%',
+          duration: 0.6,
+          ease: 'power2.inOut',
+        });
+      }
+      return next;
+    });
+  };
+
+  const handleChangeDisplayMode = (mode) => {
+    setWatchDisplayMode(mode);
+    if (screenStandbyRef.current && screenRouteRef.current && screenSosRef.current) {
+      gsap.to(screenStandbyRef.current, {
+        opacity: mode === 'standby' ? 1 : 0,
+        scale: mode === 'standby' ? 1 : 0.94,
+        duration: 0.35,
+      });
+      gsap.to(screenRouteRef.current, {
+        opacity: mode === 'route' ? 1 : 0,
+        scale: mode === 'route' ? 1 : 0.94,
+        duration: 0.35,
+      });
+      gsap.to(screenSosRef.current, {
+        opacity: mode === 'sos' ? 1 : 0,
+        scale: mode === 'sos' ? 1 : 0.94,
+        duration: 0.35,
+      });
+    }
+  };
+
+  const handleToggleRoute = (routeIdx) => {
+    setSelectedRoute(routeIdx);
+  };
+
+  // Scrub dot click navigation across all 6 stages (responsive calculation)
   const jumpToStage = (stageIdx) => {
     if (!containerRef.current) return;
     const isMobile = window.innerWidth < 768;
-    const totalDistance = isMobile ? 7500 : 12500;
+    const totalDistance = isMobile ? 5000 : 8000;
     const containerTop = containerRef.current.offsetTop;
     
-    // Proportional progress points for the 5 narrative acts
-    const progressMap = [0, 0.28, 0.48, 0.70, 0.92];
+    // Proportional progress points for the 6 narrative acts (dead center of each scene's hold window):
+    const progressMap = [0, 0.26, 0.46, 0.65, 0.82, 0.95];
     const targetProgress = progressMap[stageIdx] ?? 0;
     const scrollTarget = containerTop + (targetProgress * totalDistance);
 
-    window.scrollTo({
-      top: scrollTarget,
-      behavior: 'smooth',
-    });
+    if (window.__lenis && window.__lenis.scrollTo) {
+      window.__lenis.scrollTo(scrollTarget, { duration: 1.2 });
+    } else {
+      window.scrollTo({
+        top: scrollTarget,
+        behavior: 'smooth',
+      });
+    }
   };
 
   const scrollToSection = (id) => {
@@ -496,7 +480,7 @@ export default function CinematicStage() {
         {/* ================================================================= */}
         {/* LAYER 1: HERO SCENE (Woman Walking in Urban Dusk)                  */}
         {/* ================================================================= */}
-        <div ref={heroLayerRef} className="hero-layer">
+        <div ref={heroLayerRef} className={`hero-layer ${activeStage === 0 ? 'interactive active' : ''}`}>
           <div ref={heroWrapperRef} className="hero-image-wrapper">
             <img
               src="/assets/hero-woman-urban.jpg"
@@ -577,6 +561,15 @@ export default function CinematicStage() {
                   <AlertOctagon size={16} />
                   <span>Intelligent SOS Demo</span>
                 </button>
+                <button
+                  onClick={() => scrollToSection('cinematic-showcase')}
+                  className="btn-secondary"
+                  style={{ borderColor: 'rgba(167, 139, 250, 0.4)', color: '#C4B5FD' }}
+                  id="hero-film-btn"
+                >
+                  <Play size={15} fill="currentColor" />
+                  <span>Watch Incident Film</span>
+                </button>
               </div>
             </div>
           </div>
@@ -594,83 +587,44 @@ export default function CinematicStage() {
         {/* ================================================================= */}
         {/* LAYER 2: PRODUCT REVEAL (8K Studio Macro Reveal)                  */}
         {/* ================================================================= */}
-        <div ref={productLayerRef} className="product-reveal-layer">
+        <div ref={productLayerRef} className={`product-reveal-layer ${activeStage === 1 ? 'interactive active' : ''}`}>
           <div className="product-stage-container">
             
-            {/* Center Product Canvas & Lighting */}
-            <div ref={productImgContainerRef} className="product-image-container">
-              
-              {/* Atmospheric Violet Glow Orb (Stage 2 & 3) */}
-              <div ref={productGlowRef} className="product-glow-orb" />
-
-              {/* Macro Watch Photograph with High-Res Retina fidelity */}
-              <img
-                ref={productImgRef}
-                src="/assets/wearable-macro-2k.jpg"
-                srcSet="/assets/wearable-macro.jpg 1376w, /assets/wearable-macro-2k.jpg 2752w"
-                sizes="(max-width: 1080px) 90vw, 980px"
-                alt="Safe Streets Intelligent Wearable Device Macro Showcase"
-                className="product-macro-img"
-                loading="eager"
-              />
-
-              {/* Dedicated Watch-Face Surface Anchor Container:
-                  Precisely centered on actual visible watch display (48.0% X, 44.9% Y) with -6deg tilt.
-                  All indicators scale and rotate in lockstep with the watch chassis. */}
-              <div className="watch-face-surface-anchor">
-                
-                {/* Atmospheric Crimson Glow (centered directly on the watch face) */}
-                <div ref={watchSosGlowRef} className="watch-sos-glow" />
-
-                {/* Restrained Rotating Status Radar Ring around watch face */}
-                <div ref={radarRingRef} className="watch-highlight-ring" />
-
-                {/* Subtle Expanding Crimson Pulse Ring expanding outward from watch chassis */}
-                <div ref={watchSosPulseRingRef} className="watch-sos-pulse-ring" />
-
-                {/* Mini Tracing Route Light on OLED Watch Face (Stage 3) */}
-                <div ref={watchMiniTraceRef} className="watch-mini-trace">
-                  <svg viewBox="0 0 100 100" style={{ width: '100%', height: '100%' }}>
-                    <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(139, 92, 246, 0.4)" strokeWidth="2" strokeDasharray="4 3" />
-                    <path d="M 28 65 Q 40 35, 68 32" fill="none" stroke="#34D399" strokeWidth="3.5" strokeLinecap="round" filter="drop-shadow(0 0 6px #10B981)" />
-                    <circle cx="28" cy="65" r="3.5" fill="#8B5CF6" />
-                    <circle cx="68" cy="32" r="4" fill="#10B981" />
-                  </svg>
-                </div>
-
-                {/* Dedicated OLED Emergency Screen Overlay (Stage 4 SOS) */}
-                <div ref={watchEmergencyFaceRef} className="watch-emergency-face">
-                  <svg viewBox="0 0 100 100" style={{ width: '100%', height: '100%' }}>
-                    {/* Dark OLED glass face background with curved corners */}
-                    <rect x="7" y="7" width="86" height="86" rx="27" fill="#080205" stroke="#EF4444" strokeWidth="1.6" strokeOpacity="0.85" />
-                    <circle cx="50" cy="50" r="40" fill="rgba(239, 68, 68, 0.16)" stroke="#EF4444" strokeWidth="2" strokeDasharray="5 2.5" />
-                    <circle cx="50" cy="50" r="33" fill="none" stroke="#F87171" strokeWidth="1" strokeDasharray="2.5 2" strokeOpacity="0.75" />
-                    <path d="M 50 24 L 34 33 V 49 C 34 59 40 67 50 70 C 60 67 66 59 66 49 V 33 Z" fill="rgba(239, 68, 68, 0.45)" stroke="#EF4444" strokeWidth="2.2" strokeLinejoin="round" />
-                    <text x="50" y="49" fill="#ffffff" fontSize="10.5" fontFamily="var(--font-heading)" fontWeight="800" textAnchor="middle" letterSpacing="0.04em">SOS</text>
-                    <text x="50" y="58" fill="#FCA5A5" fontSize="4.8" fontFamily="var(--font-mono)" fontWeight="700" textAnchor="middle" letterSpacing="0.08em">ACTIVE</text>
-                    <circle cx="43" cy="63.5" r="1.4" fill="#EF4444" />
-                    <text x="52" y="65" fill="#F87171" fontSize="3.8" fontFamily="var(--font-mono)" textAnchor="middle" letterSpacing="0.05em">GPS LIVE</text>
-                  </svg>
-                </div>
-
-              </div>
-
-              {/* Light Sweep Reflection Line */}
-              <div
-                ref={lightSweepRef}
-                style={{
-                  position: 'absolute',
-                  top: '15%',
-                  left: '20%',
-                  width: '60%',
-                  height: '70%',
-                  background: 'linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.3) 50%, transparent 65%)',
-                  pointerEvents: 'none',
-                  opacity: 0,
-                  transform: 'skewX(-20deg)',
-                }}
-              />
+            {/* Subtle Hardware Architecture Narrative Header (Stage 2) */}
+            <div className="product-header-badge">
+              <span className="product-badge-pill">
+                <span className="badge-pulse-dot" />
+                <span>02 // WEARABLE ARCHITECTURE</span>
+              </span>
+              <h2 className="product-title-subtle">
+                DISCREET HARDWARE. <span className="text-gradient-violet">CONTINUOUS VIGILANCE.</span>
+              </h2>
+              <button 
+                onClick={() => scrollToSection('cinematic-showcase')}
+                className="badge-film-link"
+                id="stage2-film-link"
+              >
+                <Film size={12} />
+                <span>Watch Real Incident Scenario</span>
+              </button>
             </div>
+
+            {/* Vizcom-Inspired Floating 3D Smartwatch Presentation */}
+            <Smartwatch3DShowcase
+              cameraRigRef={cameraRigRef}
+              watchChassisRef={watchChassisRef}
+              shadowRef={shadowRef}
+              sosGlowRef={watchSosGlowRef}
+              screenStandbyRef={screenStandbyRef}
+              screenRouteRef={screenRouteRef}
+              screenSosRef={screenSosRef}
+              displayMode={watchDisplayMode}
+              selectedRoute={selectedRoute}
+              onToggleRoute={handleToggleRoute}
+              onChangeDisplayMode={handleChangeDisplayMode}
+              isCloseUp={isCloseUp}
+              onToggleCloseUp={handleToggleCloseUp}
+            />
 
             {/* Hardware Feature Annotations (Stage 2) */}
             <div className="annotations-overlay">
@@ -741,21 +695,28 @@ export default function CinematicStage() {
         {/* ================================================================= */}
         {/* LAYER 3: SAFE ROUTE MAP TRANSFORMATION (Phase 3 Nav HUD)          */}
         {/* ================================================================= */}
-        <div ref={mapLayerRef} className="map-layer">
+        <div ref={mapLayerRef} className={`map-layer ${activeStage === 2 ? 'interactive active' : ''}`}>
           <SafeRouteMap isVisible={activeStage === 2} />
         </div>
 
         {/* ================================================================= */}
-        {/* LAYER 4: INTELLIGENT SOS EMERGENCY INTERFACE (Phase 4 SOS HUD)    */}
+        {/* LAYER 4: INTELLIGENT SOS EMERGENCY INTERFACE (Phase 4 Manual SOS) */}
         {/* ================================================================= */}
-        <div ref={sosLayerRef} className="sos-layer">
+        <div ref={sosLayerRef} className={`sos-layer ${activeStage === 3 ? 'interactive active' : ''}`}>
           <SosInterface isVisible={activeStage === 3} />
         </div>
 
         {/* ================================================================= */}
-        {/* LAYER 5: CONFIDENT SAFE ARRIVAL RESOLUTION (Phase 5 Grand Finale)  */}
+        {/* LAYER 5: DEDICATED AUTOMATIC SOS PROTOCOL (Phase 5 Auto SOS)       */}
         {/* ================================================================= */}
-        <div ref={safeArrivalLayerRef} className="safe-arrival-layer">
+        <div ref={autoSosLayerRef} className={`auto-sos-layer ${activeStage === 4 ? 'interactive active' : ''}`}>
+          <AutomaticSosSection isVisible={activeStage === 4} scrollStep={autoSosScrollStep} />
+        </div>
+
+        {/* ================================================================= */}
+        {/* LAYER 6: CONFIDENT SAFE ARRIVAL RESOLUTION (Phase 6 Grand Finale)  */}
+        {/* ================================================================= */}
+        <div ref={safeArrivalLayerRef} className={`safe-arrival-layer ${activeStage === 5 ? 'interactive active' : ''}`}>
           <div ref={safeArrivalWrapperRef} className="safe-arrival-img-wrapper">
             <img
               src="/assets/safe-arrival-woman.jpg"
@@ -824,9 +785,15 @@ export default function CinematicStage() {
         </div>
 
         {/* ================================================================= */}
-        {/* INTERACTIVE STAGE PROGRESS SCRUBBER (Right Side - 5 Acts)          */}
+        {/* INTERACTIVE STAGE PROGRESS SCRUBBER (Right Side - 6 Acts)          */}
         {/* ================================================================= */}
         <nav className="stage-progress-nav" aria-label="Cinematic scroll stages">
+          <div className="stage-progress-track" aria-hidden="true">
+            <div 
+              className="stage-progress-fill" 
+              style={{ height: `${(activeStage / 5) * 100}%` }} 
+            />
+          </div>
           <button
             onClick={() => jumpToStage(0)}
             className={`progress-nav-item ${activeStage === 0 ? 'active' : ''}`}
@@ -857,20 +824,29 @@ export default function CinematicStage() {
           <button
             onClick={() => jumpToStage(3)}
             className={`progress-nav-item ${activeStage === 3 ? 'active' : ''}`}
-            title="Stage 4: Intelligent SOS"
-            aria-label="Navigate to Stage 4: Intelligent SOS"
+            title="Stage 4: Manual SOS"
+            aria-label="Navigate to Stage 4: Manual SOS Activation"
           >
-            <span className="nav-item-label">04 // Intelligent SOS</span>
+            <span className="nav-item-label">04 // Manual SOS Activation</span>
             <span className="nav-item-dot" style={activeStage === 3 ? { background: '#EF4444', boxShadow: '0 0 12px #EF4444' } : {}} />
           </button>
           <button
             onClick={() => jumpToStage(4)}
             className={`progress-nav-item ${activeStage === 4 ? 'active' : ''}`}
-            title="Stage 5: Confident Safe Arrival"
-            aria-label="Navigate to Stage 5: Confident Safe Arrival"
+            title="Stage 5: Automatic SOS Protocol"
+            aria-label="Navigate to Stage 5: Automatic SOS Protocol"
           >
-            <span className="nav-item-label">05 // Confident Arrival</span>
-            <span className="nav-item-dot" style={activeStage === 4 ? { background: '#10B981', boxShadow: '0 0 12px #10B981' } : {}} />
+            <span className="nav-item-label">05 // Automatic SOS Protocol</span>
+            <span className="nav-item-dot" style={activeStage === 4 ? { background: '#F59E0B', boxShadow: '0 0 12px #F59E0B' } : {}} />
+          </button>
+          <button
+            onClick={() => jumpToStage(5)}
+            className={`progress-nav-item ${activeStage === 5 ? 'active' : ''}`}
+            title="Stage 6: Confident Safe Arrival"
+            aria-label="Navigate to Stage 6: Confident Safe Arrival"
+          >
+            <span className="nav-item-label">06 // Confident Arrival</span>
+            <span className="nav-item-dot" style={activeStage === 5 ? { background: '#10B981', boxShadow: '0 0 12px #10B981' } : {}} />
           </button>
         </nav>
 

@@ -74,9 +74,10 @@ export default function Footer() {
           <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.75rem', fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
             <li style={{ color: 'var(--violet-bright)', fontWeight: 600 }}>01 // Cinematic Hero Scene (Active)</li>
             <li style={{ color: 'var(--violet-bright)', fontWeight: 600 }}>02 // Camera Push-In &amp; Product Reveal (Active)</li>
-            <li style={{ opacity: 0.5 }}>03 // Safe-Route Map Transformation (Phase 3)</li>
-            <li style={{ opacity: 0.5 }}>04 // Intelligent Dual-Sensor SOS Activation (Phase 4)</li>
-            <li style={{ opacity: 0.5 }}>05 // Safe Haven Navigation &amp; Arrival (Phase 5)</li>
+            <li style={{ color: 'var(--violet-bright)', fontWeight: 600 }}>03 // Safe-Route Map Transformation (Active)</li>
+            <li style={{ color: 'var(--violet-bright)', fontWeight: 600 }}>04 // Manual SOS Activation (Active)</li>
+            <li style={{ color: '#F59E0B', fontWeight: 600 }}>05 // Automatic SOS Protocol &amp; Forensics (Active)</li>
+            <li style={{ color: 'var(--emerald-safe)', fontWeight: 600 }}>06 // Confident Safe Haven Arrival (Active)</li>
           </ul>
         </div>
 

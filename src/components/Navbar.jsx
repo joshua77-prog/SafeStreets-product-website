@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Shield, Volume2, VolumeX, Radio, Cpu } from 'lucide-react';
+import { Shield, Volume2, VolumeX, Radio, Cpu, Film } from 'lucide-react';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -219,6 +219,22 @@ export default function Navbar() {
             {audioActive ? <Volume2 size={16} /> : <VolumeX size={16} />}
           </button>
 
+          {/* Film Scenario Jump CTA */}
+          <button
+            onClick={() => scrollToSection('cinematic-showcase')}
+            className="btn-secondary hidden-mobile"
+            style={{
+              padding: '0.55rem 1.05rem',
+              fontSize: '0.85rem',
+              borderColor: 'rgba(167, 139, 250, 0.35)',
+              color: '#c4b5fd'
+            }}
+            id="nav-film-btn"
+          >
+            <Film size={14} style={{ marginRight: '5px' }} />
+            <span>Scenario Film</span>
+          </button>
+
           {/* Technology Jump CTA */}
           <button
             onClick={() => scrollToSection('tech-specs')}
@@ -232,13 +248,20 @@ export default function Navbar() {
             <span>Tech Specs</span>
           </button>
 
-          {/* Pre-Order CTA */}
+          {/* Explore Wearable CTA */}
           <button
             onClick={() => {
-              window.scrollTo({
-                top: window.innerHeight * 1.5,
-                behavior: 'smooth',
-              });
+              const isMobile = window.innerWidth < 768;
+              const totalDistance = isMobile ? 5000 : 8000;
+              const target = totalDistance * 0.26;
+              if (window.__lenis && window.__lenis.scrollTo) {
+                window.__lenis.scrollTo(target, { duration: 1.2 });
+              } else {
+                window.scrollTo({
+                  top: target,
+                  behavior: 'smooth',
+                });
+              }
             }}
             className="btn-primary"
             style={{

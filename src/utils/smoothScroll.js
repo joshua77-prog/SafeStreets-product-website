@@ -35,11 +35,19 @@ export const initSmoothScroll = () => {
   gsap.ticker.add(tickerCallback);
   gsap.ticker.lagSmoothing(0);
 
+  // Expose on window for jump navigation helpers
+  if (typeof window !== 'undefined') {
+    window.__lenis = lenis;
+  }
+
   return {
     lenis,
     destroy: () => {
       gsap.ticker.remove(tickerCallback);
       lenis.destroy();
+      if (typeof window !== 'undefined' && window.__lenis === lenis) {
+        delete window.__lenis;
+      }
     }
   };
 };
