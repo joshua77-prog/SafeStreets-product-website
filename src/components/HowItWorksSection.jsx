@@ -12,26 +12,26 @@ export default function HowItWorksSection() {
     {
       num: "01",
       icon: <Navigation size={22} />,
-      title: "Select Safe vs. Fast Corridor",
-      body: "Input your departure and destination. Safe Streets Predict evaluates urban street lighting, community safety data, and verified safe havens to generate an illuminated route corridor with dynamic safety scoring."
+      title: "Pick the Safer Path",
+      body: "Choose routes scored by street lighting, safety data, and nearby 24/7 Safe Havens before you step out."
     },
     {
       num: "02",
       icon: <Radio size={22} />,
-      title: "Eyes-Up Haptic Navigation",
-      body: "Keep your phone safely put away. The wearable's high-torque vibration motor provides directional haptic pulses whenever you diverge from the recommended path, gently guiding you back on track."
+      title: "Keep Your Phone Pocketed",
+      body: "Gentle wrist vibrations nudge you back on course if you step off your planned route — eyes stay up and aware."
     },
     {
       num: "03",
       icon: <ShieldCheck size={22} />,
-      title: "Biomechanical Dual-Distress Forensics",
-      body: "Our proprietary 15-second Evidence Window pairs FSR grip pressure (>1900 ADC) with 6-axis MPU kinematic struggle (>68 m/s²), or triggers immediately when the tactile side button is held."
+      title: "Spots Real Danger Automatically",
+      body: "Matches sudden wrist squeeze (>1,900 ADC) with violent movement (>68 m/s²) inside 15s, or hold the side button anytime."
     },
     {
       num: "04",
       icon: <AlertOctagon size={22} />,
-      title: "Autonomous Safe Haven Guidance",
-      body: "Following a 45-second discreet cancellation grace window, encrypted satellite coordinates are shared with your trusted emergency circle while the wearable directs you toward the nearest 24/7 safe zone."
+      title: "Alerts Sent & Safe Help Near",
+      body: "After a 45-second cancel check, live GPS reaches your trusted circle while your watch guides you to the nearest Safe Haven."
     }
   ];
 

@@ -92,31 +92,31 @@ export default function AutomaticSosSection({ isVisible = true, scrollStep = nul
           <div className="auto-sos-badge-group">
             <span className="auto-sos-live-pill">
               <span className="auto-sos-radar-dot" />
-              <span>AUTONOMOUS DISTRESS DETECTION</span>
+              <span>HANDS-FREE PROTECTION</span>
             </span>
             <span className="auto-sos-sim-pill">
-              SIMULATED DEMONSTRATION
+              INTERACTIVE DEMO
             </span>
           </div>
 
           <h2 className="auto-sos-main-heading">
-            AUTOMATIC SOS. <br className="hidden-mobile" />
+            AUTOMATIC SOS.{' '}
             <span className="text-gradient-auto">HELP WITHOUT THE HESITATION.</span>
           </h2>
 
           <p className="auto-sos-subheading">
-            Safe Streets is designed to detect potential distress events through connected sensors and initiate an intelligent emergency workflow, helping reduce dependence on manually pressing the SOS button.
+            Can't reach the panic button? Your watch recognizes real danger from sudden grabs and jolts, calling for help automatically.
           </p>
 
           {/* Interactive Simulation Progression Strip */}
           <div className="auto-sos-progress-strip" aria-label="Demonstration sequence controls">
             <div className="demo-step-buttons">
               {[
-                { id: 0, label: '1. Calm Ready' },
-                { id: 1, label: '2. Motion Spike' },
-                { id: 2, label: '3. Evaluating' },
-                { id: 3, label: '4. SOS Active' },
-                { id: 4, label: '5. Location Broadcast' },
+                { id: 0, label: '1. Calm Watch' },
+                { id: 1, label: '2. Sudden Spike' },
+                { id: 2, label: '3. Double-Check' },
+                { id: 3, label: '4. SOS Armed' },
+                { id: 4, label: '5. Help Notified' },
               ].map((st) => (
                 <button
                   key={st.id}
@@ -164,8 +164,8 @@ export default function AutomaticSosSection({ isVisible = true, scrollStep = nul
             {/* Sensor Detection Inputs Panel */}
             <div className="auto-sos-card sensor-suite-card">
               <div className="card-header-line">
-                <span className="card-section-title">CONFIGURED SENSOR SUITE</span>
-                <span className="card-tag-hardware">ESP32 REAL-TIME</span>
+                <span className="card-section-title">SMART SENSORS WATCHING</span>
+                <span className="card-tag-hardware">ON-WRIST ESP32</span>
               </div>
 
               <div className="sensor-input-grid">
@@ -177,13 +177,13 @@ export default function AutomaticSosSection({ isVisible = true, scrollStep = nul
                   </div>
                   <div className="sensor-item-content">
                     <div className="sensor-item-top">
-                      <span className="sensor-title">Movement &amp; Pulling (MPU-6050)</span>
+                      <span className="sensor-title">Jolt &amp; Pull (MPU-6050)</span>
                       <span className={`sensor-pill ${currentStep >= 1 ? 'alert' : 'ready'}`}>
-                        {currentStep >= 1 ? '74.3 m/s² (SPIKE)' : '9.8 m/s² (NORMAL)'}
+                        {currentStep >= 1 ? '74.3 m/s² SPIKE' : '9.8 m/s² CALM'}
                       </span>
                     </div>
                     <p className="sensor-desc">
-                      Continuous 6-axis gyroscopic and acceleration forensics. Detects forceful jerking, sudden struggle, or violent disturbance exceeding the <strong>68.0 m/s² threshold</strong>.
+                      Catches violent jerking or pulling over <strong>68.0 m/s²</strong>.
                     </p>
                   </div>
                 </div>
@@ -195,13 +195,13 @@ export default function AutomaticSosSection({ isVisible = true, scrollStep = nul
                   </div>
                   <div className="sensor-item-content">
                     <div className="sensor-item-top">
-                      <span className="sensor-title">Tactile Grip &amp; Force (FSR)</span>
+                      <span className="sensor-title">Wrist Grab (FSR Grip)</span>
                       <span className={`sensor-pill ${currentStep >= 1 ? 'alert' : 'ready'}`}>
-                        {currentStep >= 1 ? '2,180 ADC (EXCEEDED)' : '320 ADC (NORMAL)'}
+                        {currentStep >= 1 ? '2,180 GRIP SPIKE' : '320 NORMAL'}
                       </span>
                     </div>
                     <p className="sensor-desc">
-                      Piezoresistive wrist force sensor. Differentiates incidental bumps from aggressive grasping or abduction resistance exceeding <strong>1,900 ADC</strong>.
+                      Detects forceful squeezing over <strong>1,900 ADC</strong> — ignores light bumps.
                     </p>
                   </div>
                 </div>
@@ -213,11 +213,11 @@ export default function AutomaticSosSection({ isVisible = true, scrollStep = nul
                   </div>
                   <div className="sensor-item-content">
                     <div className="sensor-item-top">
-                      <span className="sensor-title">Manual Tactile SOS Override</span>
-                      <span className="sensor-pill instant">INSTANT OVERRIDE</span>
+                      <span className="sensor-title">Side Panic Button</span>
+                      <span className="sensor-pill instant">INSTANT SOS</span>
                     </div>
                     <p className="sensor-desc">
-                      A dedicated physical button on the watch chassis provides an additional activation method, instantly triggering SOS without waiting for sensor thresholds.
+                      Hold the physical side button to send SOS right away — zero waiting.
                     </p>
                   </div>
                 </div>
@@ -229,85 +229,16 @@ export default function AutomaticSosSection({ isVisible = true, scrollStep = nul
                   </div>
                   <div className="sensor-item-content">
                     <div className="sensor-item-top">
-                      <span className="sensor-title">Voice Distress Detection</span>
-                      <span className="sensor-pill conceptual">CONCEPTUAL ROADMAP</span>
+                      <span className="sensor-title">Voice Help Trigger</span>
+                      <span className="sensor-pill conceptual">FUTURE ROADMAP</span>
                     </div>
                     <p className="sensor-desc">
-                      Planned future companion smartphone integration for ambient vocal keywords. <em>Not implemented on current ESP32 wearable hardware prototype.</em>
+                      Planned phone-app update for spoken distress cues. <em>Not on current prototype.</em>
                     </p>
                   </div>
                 </div>
 
               </div>
-            </div>
-
-            {/* Configured Detection Workflow Evaluation Engine */}
-            <div className="auto-sos-card workflow-engine-card">
-              <div className="card-header-line">
-                <span className="card-section-title">INTELLIGENT EVALUATION ENGINE</span>
-                <span className="card-tag-engine">15s EVIDENCE WINDOW</span>
-              </div>
-
-              <div className="workflow-steps-list">
-                
-                {/* Step 1: Telemetry Sampling */}
-                <div className={`engine-step ${currentStep >= 0 ? 'active' : ''}`}>
-                  <div className="engine-step-badge">01</div>
-                  <div className="engine-step-text">
-                    <span className="engine-step-title">Multi-Sensor Telemetry Sampling</span>
-                    <span className="engine-step-detail">Microcontroller samples inertial and force matrices every 20ms.</span>
-                  </div>
-                </div>
-
-                {/* Step 2: Event Detection */}
-                <div className={`engine-step ${currentStep >= 1 ? 'active alert-step' : ''}`}>
-                  <div className="engine-step-badge">02</div>
-                  <div className="engine-step-text">
-                    <span className="engine-step-title">Unusual Movement / Grip Event</span>
-                    <span className="engine-step-detail">
-                      {currentStep >= 1 
-                        ? 'Disturbance registered: Acceleration exceeded 68 m/s².' 
-                        : 'Awaiting unusual kinetic disturbance.'}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Step 3: Trigger Condition Satisfaction */}
-                <div className={`engine-step ${currentStep >= 2 ? 'active alert-step' : ''}`}>
-                  <div className="engine-step-badge">03</div>
-                  <div className="engine-step-text">
-                    <span className="engine-step-title">Trigger Condition Correlation</span>
-                    <span className="engine-step-detail">
-                      {currentStep >= 2 
-                        ? 'Dual evidence confirmed: Force & kinematics both meet emergency threshold.' 
-                        : 'Biomechanical noise filtering active.'}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Step 4: Autonomous Emergency Dispatch */}
-                <div className={`engine-step ${currentStep >= 3 ? 'active confirmed-step' : ''}`}>
-                  <div className="engine-step-badge">04</div>
-                  <div className="engine-step-text">
-                    <span className="engine-step-title">Automatic SOS Activation</span>
-                    <span className="engine-step-detail">
-                      {currentStep >= 3 
-                        ? 'Emergency protocol engaged: Grace window running & GPS satellite lock.' 
-                        : 'Standby for verified trigger.'}
-                    </span>
-                  </div>
-                </div>
-
-              </div>
-
-              {/* Safety & Realism Disclaimer Callout */}
-              <div className="safety-realism-callout">
-                <Info size={14} className="text-amber-400 shrink-0" />
-                <p>
-                  <strong>Demonstration Notice:</strong> This interactive model illustrates the prototype's configured detection logic. Automatic detection depends on physical sensor contact and calibration, and does not trigger live calls or real GPS tracking.
-                </p>
-              </div>
-
             </div>
 
           </div>
@@ -357,7 +288,7 @@ export default function AutomaticSosSection({ isVisible = true, scrollStep = nul
                 {currentStep >= 1 && (
                   <div className="sensor-indicator-strap-grip" aria-hidden="true">
                     <div className="grip-pressure-glow" />
-                    <span className="grip-tag">FSR GRIP: 2180 ADC</span>
+                    <span className="grip-tag">GRIP: 2,180 ADC</span>
                   </div>
                 )}
 
@@ -365,33 +296,33 @@ export default function AutomaticSosSection({ isVisible = true, scrollStep = nul
                 <div className="watch-display-overlay" aria-hidden="true">
                   {currentStep === 0 && (
                     <div className="watch-screen calm-screen">
-                      <ShieldCheck size={26} color="#10B981" />
+                      <ShieldCheck size={24} color="#10B981" />
                       <span className="screen-time">10:09 AM</span>
-                      <span className="screen-badge emerald">MONITORING</span>
+                      <span className="screen-badge emerald">SAFE &amp; READY</span>
                     </div>
                   )}
 
                   {currentStep === 1 && (
                     <div className="watch-screen warning-screen">
-                      <Activity size={26} color="#F59E0B" className="animate-bounce" />
-                      <span className="screen-warn-title">MOTION SPIKE</span>
+                      <Activity size={24} color="#F59E0B" className="animate-bounce" />
+                      <span className="screen-warn-title">JOLT SPIKE</span>
                       <span className="screen-badge amber">74.3 m/s²</span>
                     </div>
                   )}
 
                   {currentStep === 2 && (
                     <div className="watch-screen eval-screen">
-                      <ShieldAlert size={26} color="#F87171" />
-                      <span className="screen-warn-title">EVALUATING</span>
-                      <span className="screen-badge amber">EVIDENCE CORRELATION</span>
+                      <ShieldAlert size={24} color="#F87171" />
+                      <span className="screen-warn-title">CHECKING</span>
+                      <span className="screen-badge amber">GRAB + MOTION</span>
                     </div>
                   )}
 
                   {currentStep >= 3 && (
                     <div className="watch-screen sos-screen">
-                      <AlertOctagon size={28} color="#EF4444" />
-                      <span className="screen-sos-title">SOS AUTO</span>
-                      <span className="screen-badge crimson">{isCancelled ? 'DISARMED' : 'ACTIVE'}</span>
+                      <AlertOctagon size={26} color="#EF4444" />
+                      <span className="screen-sos-title">AUTO SOS</span>
+                      <span className="screen-badge crimson">{isCancelled ? 'CANCELLED' : 'ACTIVE'}</span>
                     </div>
                   )}
                 </div>
@@ -416,28 +347,28 @@ export default function AutomaticSosSection({ isVisible = true, scrollStep = nul
                   </div>
                   <div>
                     <h4 className="hud-headline">
-                      {currentStep === 0 && 'SYSTEM STANDBY // CALM MONITORING'}
-                      {currentStep === 1 && 'UNUSUAL MOVEMENT DETECTED'}
-                      {currentStep === 2 && 'POTENTIAL DISTRESS DETECTED'}
-                      {currentStep === 3 && (isCancelled ? 'ALERT CANCELLED BY USER' : 'AUTOMATIC SOS ACTIVATED')}
-                      {currentStep === 4 && 'LOCATION DISPATCHING TO TRUSTED CIRCLE'}
+                      {currentStep === 0 && 'ALL CALM // WATCHING OVER YOU'}
+                      {currentStep === 1 && 'SUDDEN JOLT DETECTED'}
+                      {currentStep === 2 && 'DANGER CONFIRMED — GRAB + JOLT'}
+                      {currentStep === 3 && (isCancelled ? 'ALERT CANCELLED — YOU ARE SAFE' : 'AUTO SOS TRIGGERED')}
+                      {currentStep === 4 && 'HELP ALERTED WITH LIVE LOCATION'}
                     </h4>
                     <span className="hud-subhead">
-                      {currentStep === 0 && 'Connected via TLS • Biomechanical sensors calibrated to nominal baseline'}
-                      {currentStep === 1 && '6-axis inertial sensor registered violent spike (74.3 m/s² > 68 m/s²)'}
-                      {currentStep === 2 && 'Evaluating 15s correlation window • FSR grip force threshold satisfied'}
-                      {currentStep === 3 && (isCancelled ? 'Demonstration simulation reset available' : `Cancellation grace window active: ${countdown}s remaining`)}
-                      {currentStep === 4 && 'Encrypted telemetry stream sent to 3 emergency contacts'}
+                      {currentStep === 0 && 'Securely connected • Normal everyday movement'}
+                      {currentStep === 1 && 'Sharp pull detected (74.3 m/s²) — checking wrist grip next'}
+                      {currentStep === 2 && 'Motion & force matched inside the 15s safety check'}
+                      {currentStep === 3 && (isCancelled ? 'False alarm stopped safely — hit Replay to test again' : `You have ${countdown}s to cancel if everything is okay`)}
+                      {currentStep === 4 && 'Live map & SOS alert sent to your 3 trusted contacts'}
                     </span>
                   </div>
                 </div>
 
                 <span className={`hud-state-pill ${currentStep >= 3 ? (isCancelled ? 'cancelled' : 'sos') : currentStep >= 1 ? 'warn' : 'ready'}`}>
-                  {currentStep === 0 && 'STANDBY'}
-                  {currentStep === 1 && 'ANOMALY'}
-                  {currentStep === 2 && 'EVALUATING'}
-                  {currentStep === 3 && (isCancelled ? 'DISARMED' : 'GRACE PERIOD')}
-                  {currentStep === 4 && 'BROADCASTING'}
+                  {currentStep === 0 && 'CALM'}
+                  {currentStep === 1 && 'SPIKE'}
+                  {currentStep === 2 && 'CHECKING'}
+                  {currentStep === 3 && (isCancelled ? 'CANCELLED' : 'CANCEL TIMER')}
+                  {currentStep === 4 && 'ALERT SENT'}
                 </span>
               </div>
 
@@ -447,14 +378,14 @@ export default function AutomaticSosSection({ isVisible = true, scrollStep = nul
                   <div className="hud-countdown-row">
                     <div className="countdown-clock-item">
                       <Clock size={15} color="#EF4444" />
-                      <span>Grace Cancellation Window: <strong>{countdown}s remaining</strong></span>
+                      <span>Auto-Cancel Timer: <strong>{countdown}s left</strong></span>
                     </div>
                     <button
                       onClick={handleCancelDemo}
                       className="btn-hud-cancel"
                       type="button"
                     >
-                      Cancel Alert (I'm Safe)
+                      I'm Safe — Cancel
                     </button>
                   </div>
                   <div className="countdown-track">
@@ -471,11 +402,11 @@ export default function AutomaticSosSection({ isVisible = true, scrollStep = nul
                 <div className="hud-cancelled-module">
                   <div className="cancelled-message">
                     <CheckCircle2 size={16} color="#10B981" />
-                    <span>Emergency broadcast disarmed. False alarm prevented during grace window.</span>
+                    <span>SOS stopped safely — no false alert was sent.</span>
                   </div>
                   <button onClick={handleReset} className="btn-hud-restart" type="button">
                     <RotateCcw size={12} />
-                    <span>Restart Simulation</span>
+                    <span>Replay</span>
                   </button>
                 </div>
               )}
@@ -486,10 +417,10 @@ export default function AutomaticSosSection({ isVisible = true, scrollStep = nul
                 <div className="telemetry-cell">
                   <span className="telemetry-label">
                     <MapPin size={12} />
-                    <span>GPS COORDINATES</span>
+                    <span>GPS LOCATION</span>
                   </span>
                   <span className="telemetry-value">
-                    {currentStep >= 3 ? '12.9716° N, 77.5946° E' : 'LOCKED (UART RX16)'}
+                    {currentStep >= 3 ? '12.9716° N, 77.5946° E' : 'Locked & Ready'}
                   </span>
                 </div>
 
@@ -499,17 +430,17 @@ export default function AutomaticSosSection({ isVisible = true, scrollStep = nul
                     <span>TRUSTED CIRCLE</span>
                   </span>
                   <span className="telemetry-value">
-                    {currentStep >= 4 ? '3 NOTIFIED (SMS + MAP)' : '3 CONTACTS ARMED'}
+                    {currentStep >= 4 ? '3 Alerted (SMS + Map)' : '3 Contacts Ready'}
                   </span>
                 </div>
 
                 <div className="telemetry-cell">
                   <span className="telemetry-label">
                     <Radio size={12} />
-                    <span>ACOUSTIC SIREN</span>
+                    <span>DETERRENT SIREN</span>
                   </span>
                   <span className="telemetry-value">
-                    {currentStep >= 3 ? '105dB ALARM ARMED' : 'STANDBY (GPIO 26)'}
+                    {currentStep >= 3 ? '105dB Siren Active' : 'Standby (Quiet)'}
                   </span>
                 </div>
 
@@ -519,6 +450,72 @@ export default function AutomaticSosSection({ isVisible = true, scrollStep = nul
 
           </div>
 
+        </div>
+
+        {/* Configured Detection Workflow Evaluation Engine (Full-Width Pipeline) */}
+        <div className="auto-sos-card workflow-engine-card workflow-engine-fullwidth">
+          <div className="card-header-line">
+            <span className="card-section-title">HOW THE WATCH DECIDES IN REAL TIME</span>
+            <span className="card-tag-engine">15s SAFETY CHECK</span>
+          </div>
+
+          <div className="workflow-steps-list">
+            {/* Step 1: Telemetry Sampling */}
+            <div className={`engine-step ${currentStep >= 0 ? 'active' : ''}`}>
+              <div className="engine-step-badge">01</div>
+              <div className="engine-step-text">
+                <span className="engine-step-title">Constant Listening</span>
+                <span className="engine-step-detail">Scans motion &amp; wrist grip 50× every second (20ms).</span>
+              </div>
+            </div>
+
+            {/* Step 2: Event Detection */}
+            <div className={`engine-step ${currentStep >= 1 ? 'active alert-step' : ''}`}>
+              <div className="engine-step-badge">02</div>
+              <div className="engine-step-text">
+                <span className="engine-step-title">Sudden Spike Caught</span>
+                <span className="engine-step-detail">
+                  {currentStep >= 1 
+                    ? 'Violent jolt (>68 m/s²) flagged to double-check.' 
+                    : 'Waiting for any unusual impact or pull.'}
+                </span>
+              </div>
+            </div>
+
+            {/* Step 3: Trigger Condition Satisfaction */}
+            <div className={`engine-step ${currentStep >= 2 ? 'active alert-step' : ''}`}>
+              <div className="engine-step-badge">03</div>
+              <div className="engine-step-text">
+                <span className="engine-step-title">Two-Signal Check</span>
+                <span className="engine-step-detail">
+                  {currentStep >= 2 
+                    ? 'Grip + motion matched — real struggle verified.' 
+                    : 'Filtering out normal walking & bumps.'}
+                </span>
+              </div>
+            </div>
+
+            {/* Step 4: Autonomous Emergency Dispatch */}
+            <div className={`engine-step ${currentStep >= 3 ? 'active confirmed-step' : ''}`}>
+              <div className="engine-step-badge">04</div>
+              <div className="engine-step-text">
+                <span className="engine-step-title">Auto SOS Fires</span>
+                <span className="engine-step-detail">
+                  {currentStep >= 3 
+                    ? '45s safety timer running with live GPS locked.' 
+                    : 'Armed whenever real danger occurs.'}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Safety & Realism Disclaimer Callout */}
+          <div className="safety-realism-callout">
+            <Info size={14} className="text-amber-400 shrink-0" />
+            <p>
+              <strong>Demo Preview:</strong> Shows the prototype's automatic detection flow. Real-world use depends on snug wrist fit and calibration, and never dials 911 from this browser preview.
+            </p>
+          </div>
         </div>
 
       </div>

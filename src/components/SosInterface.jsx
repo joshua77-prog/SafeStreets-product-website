@@ -47,18 +47,17 @@ export default function SosInterface({ isVisible = true }) {
         <div className="sos-badge-group">
           <span className="sos-live-pill">
             <span className="sos-alert-dot" />
-            <span>INTELLIGENT SOS PROTOCOL</span>
+            <span>SMART SOS PROTECTION</span>
           </span>
           <span className="sos-sim-badge">
-            SIMULATED DEMONSTRATION
+            LIVE INTERACTIVE PREVIEW
           </span>
         </div>
         <h2 className="sos-main-heading">
           WHEN IT MATTERS, <span className="text-gradient-crimson">HELP IS CLOSER.</span>
         </h2>
         <p className="sos-subheading">
-          Dual-sensor biometric correlation filters routine jostling from authentic distress. 
-          If triggered, a 45-second cancellation grace window protects against false alarms before location dispatch.
+          Smart wrist sensors tell everyday movement apart from real danger — giving you 45 seconds to cancel accidental triggers before alerting anyone.
         </p>
       </div>
 
@@ -69,12 +68,12 @@ export default function SosInterface({ isVisible = true }) {
         <div className="sos-detection-column">
           <div className="sos-sensor-panel">
             <div className="panel-title-row">
-              <span className="panel-section-label">DISTRESS DETECTION INPUTS</span>
-              <span className="hardware-spec-tag">ESP32 SENSOR SUITE</span>
+              <span className="panel-section-label">HOW DANGER IS DETECTED</span>
+              <span className="hardware-spec-tag">DUAL-SENSOR GUARD</span>
             </div>
             
             <p className="sensor-panel-intro">
-              The wearable correlates biomechanical inputs before escalating to an emergency state:
+              Confirming two physical signals together prevents false alarms:
             </p>
 
             <div className="detection-input-list">
@@ -86,11 +85,11 @@ export default function SosInterface({ isVisible = true }) {
                 </div>
                 <div className="input-info">
                   <div className="input-header-line">
-                    <span className="input-name">Pressure &amp; Grip Sensor (FSR)</span>
-                    <span className="trigger-status-badge triggered">THRESHOLD EXCEEDED</span>
+                    <span className="input-name">Wrist Grab &amp; Pull (FSR)</span>
+                    <span className="trigger-status-badge triggered">2,180 / 1,900 GRIP SPIKE</span>
                   </div>
                   <p className="input-detail">
-                    Calibrated analog force threshold (reading: <strong>2,180 / 1,900 ADC</strong>). Differentiates accidental bumps from sudden forceful wrist grasping or pulling.
+                    Senses forceful squeezing or grabbing on your wrist while ignoring casual bumps.
                   </p>
                 </div>
               </div>
@@ -102,11 +101,11 @@ export default function SosInterface({ isVisible = true }) {
                 </div>
                 <div className="input-info">
                   <div className="input-header-line">
-                    <span className="input-name">6-Axis Motion Suite (MPU-6050)</span>
-                    <span className="trigger-status-badge triggered">THRESHOLD EXCEEDED</span>
+                    <span className="input-name">Sudden Jolt &amp; Struggle (MPU-6050)</span>
+                    <span className="trigger-status-badge triggered">74.3 / 68.0 m/s²</span>
                   </div>
                   <p className="input-detail">
-                    Kinematic acceleration peak (reading: <strong>74.3 / 68.0 m/s²</strong>). Detects sudden struggle or abrupt violent motion inside the 15-second evidence window.
+                    Spots violent shaking or pulling inside a 15-second verification window.
                   </p>
                 </div>
               </div>
@@ -118,11 +117,11 @@ export default function SosInterface({ isVisible = true }) {
                 </div>
                 <div className="input-info">
                   <div className="input-header-line">
-                    <span className="input-name">Tactile Emergency Trigger</span>
-                    <span className="trigger-status-badge ready">STANDBY // INSTANT</span>
+                    <span className="input-name">Physical Side Button</span>
+                    <span className="trigger-status-badge ready">2s INSTANT HOLD</span>
                   </div>
                   <p className="input-detail">
-                    Physical side button with tactile feedback. Pressing and holding for 2 seconds immediately overrides automated thresholds to initiate SOS.
+                    Hold the watch side button for 2 seconds to launch SOS immediately — no waiting.
                   </p>
                 </div>
               </div>
@@ -134,22 +133,22 @@ export default function SosInterface({ isVisible = true }) {
                 </div>
                 <div className="input-info">
                   <div className="input-header-line">
-                    <span className="input-name">Acoustic Distress Modeling</span>
-                    <span className="trigger-status-badge conceptual">CONCEPTUAL ROADMAP</span>
+                    <span className="input-name">Voice Distress Detection</span>
+                    <span className="trigger-status-badge conceptual">FUTURE ROADMAP</span>
                   </div>
                   <p className="input-detail">
-                    Planned future companion smartphone integration for ambient vocal distress keywords. Not implemented on current ESP32 wearable hardware.
+                    Planned phone-app update for spoken help phrases. <em>Not active on current prototype.</em>
                   </p>
                 </div>
               </div>
 
             </div>
 
-            {/* Disclaimer notice */}
+            {/* Hardware summary note */}
             <div className="disclaimer-callout">
               <Info size={13} className="text-slate-400" />
               <span>
-                <strong>Hardware Architecture Note:</strong> Detection sensors interface through the ESP32 micro-controller board, separating biometric wrist measurement from backend cloud dispatch.
+                <strong>On-Wrist Speed:</strong> Your watch checks motion and grip locally on the ESP32 chip before notifying your circle.
               </span>
             </div>
 
@@ -167,18 +166,18 @@ export default function SosInterface({ isVisible = true }) {
                   <AlertOctagon size={22} className="text-red-400" />
                 </div>
                 <div>
-                  <h3 className="sos-card-title">SOS ALERT ACTIVATED</h3>
+                  <h3 className="sos-card-title">SOS ALERT TRIGGERED</h3>
                   <span className="sos-card-subtitle">
                     {isCancelled 
-                      ? 'ALERT CANCELLED BY USER' 
+                      ? 'STAND-DOWN CONFIRMED — NO ALERT SENT' 
                       : countdown > 0 
-                        ? `CONFIRMATION COUNTDOWN: ${countdown}s` 
-                        : 'DISTRESS CONFIRMED // DISPATCH ACTIVE'}
+                        ? `SAFETY CANCEL WINDOW: ${countdown}s` 
+                        : 'HELP ALERT SENT TO YOUR CIRCLE'}
                   </span>
                 </div>
               </div>
               <span className={`sos-status-chip ${isCancelled ? 'cancelled' : countdown > 0 ? 'grace' : 'confirmed'}`}>
-                {isCancelled ? 'DISARMED' : countdown > 0 ? 'GRACE WINDOW' : 'CONFIRMED'}
+                {isCancelled ? 'SAFE / CANCELLED' : countdown > 0 ? 'CANCEL WINDOW' : 'ALERT SENT'}
               </span>
             </div>
 
@@ -188,7 +187,7 @@ export default function SosInterface({ isVisible = true }) {
                 <div className="countdown-info-row">
                   <div className="countdown-time-display">
                     <Clock size={14} className="text-red-400" />
-                    <span>Cancel Window: <strong>{countdown}s remaining</strong></span>
+                    <span>Sending help in <strong>{countdown}s</strong> unless cancelled</span>
                   </div>
                   <button 
                     onClick={handleCancelSos}
@@ -196,7 +195,7 @@ export default function SosInterface({ isVisible = true }) {
                     title="Cancel accidental trigger simulation"
                     aria-label="Cancel distress alert demonstration"
                   >
-                    Cancel Alert (I'm Safe)
+                    I'm Safe — Cancel
                   </button>
                 </div>
                 <div className="countdown-progress-track" role="progressbar" aria-valuenow={countdown} aria-valuemin={0} aria-valuemax={45} aria-label="SOS cancel countdown timer">
@@ -209,10 +208,10 @@ export default function SosInterface({ isVisible = true }) {
             ) : (
               <div className="grace-cancelled-bar" role="status" aria-live="polite">
                 <CheckCircle2 size={16} className="text-emerald-400" />
-                <span>Distress signal stood down. Emergency contacts not dispatched.</span>
+                <span>Alert cancelled in time. No contacts were notified.</span>
                 <button onClick={handleResetSimulation} className="btn-reset-sim" aria-label="Restart distress simulation countdown">
                   <RotateCcw size={12} />
-                  <span>Restart Demo</span>
+                  <span>Replay Demo</span>
                 </button>
               </div>
             )}
@@ -224,7 +223,7 @@ export default function SosInterface({ isVisible = true }) {
               <div className="mini-map-box">
                 <div className="mini-map-header">
                   <MapPin size={12} className="text-red-400" />
-                  <span>LAST KNOWN GPS COORDINATES</span>
+                  <span>LIVE GPS PINPOINT</span>
                 </div>
                 <div className="mini-map-canvas">
                   <svg viewBox="0 0 200 110" className="mini-map-svg">
@@ -252,8 +251,8 @@ export default function SosInterface({ isVisible = true }) {
                     <Radio size={14} className="text-emerald-400" />
                   </div>
                   <div>
-                    <span className="broadcast-label">Location Broadcast</span>
-                    <span className="broadcast-val">Active Live GPS Telemetry</span>
+                    <span className="broadcast-label">Live Location Link</span>
+                    <span className="broadcast-val">Real-time GPS map shared automatically</span>
                   </div>
                 </div>
 
@@ -263,8 +262,8 @@ export default function SosInterface({ isVisible = true }) {
                     <Users size={14} className="text-violet-400" />
                   </div>
                   <div>
-                    <span className="broadcast-label">Trusted Contacts Alert</span>
-                    <span className="broadcast-val">3 Registered Contacts Notified</span>
+                    <span className="broadcast-label">Trusted Circle Alert</span>
+                    <span className="broadcast-val">3 emergency contacts notified together</span>
                   </div>
                 </div>
 
@@ -274,8 +273,8 @@ export default function SosInterface({ isVisible = true }) {
                     <Volume2 size={14} className="text-amber-400" />
                   </div>
                   <div>
-                    <span className="broadcast-label">Hardware Siren Status</span>
-                    <span className="broadcast-val">105dB Intermittent Alarm Armed</span>
+                    <span className="broadcast-label">105dB Deterrent Siren</span>
+                    <span className="broadcast-val">Loud alarm draws nearby help &amp; deters threats</span>
                   </div>
                 </div>
 
@@ -285,7 +284,7 @@ export default function SosInterface({ isVisible = true }) {
 
             {/* Response Timeline: 6 Clear Stages */}
             <div className="emergency-timeline-section">
-              <span className="timeline-title">INCIDENT RESPONSE TIMELINE</span>
+              <span className="timeline-title">WHAT HAPPENS SECOND BY SECOND</span>
               
               <div className="timeline-step-list">
                 
@@ -293,8 +292,8 @@ export default function SosInterface({ isVisible = true }) {
                 <div className="timeline-step done">
                   <div className="step-marker"><CheckCircle2 size={12} /></div>
                   <div className="step-content">
-                    <span className="step-time">T+0.0s</span>
-                    <span className="step-text">Potential distress detected via Dual-Sensor (FSR + MPU)</span>
+                    <span className="step-time">0.0s</span>
+                    <span className="step-text">Grab &amp; sudden jolt sensed on wrist</span>
                   </div>
                 </div>
 
@@ -302,8 +301,8 @@ export default function SosInterface({ isVisible = true }) {
                 <div className="timeline-step done">
                   <div className="step-marker"><CheckCircle2 size={12} /></div>
                   <div className="step-content">
-                    <span className="step-time">T+1.2s</span>
-                    <span className="step-text">15-second Evidence Window satisfied; 45s grace countdown started</span>
+                    <span className="step-time">1.2s</span>
+                    <span className="step-text">15s double-check passes — 45s cancel timer begins</span>
                   </div>
                 </div>
 
@@ -311,8 +310,8 @@ export default function SosInterface({ isVisible = true }) {
                 <div className={`timeline-step ${countdown === 0 ? 'done' : 'active'}`}>
                   <div className="step-marker">{countdown === 0 ? <CheckCircle2 size={12} /> : '3'}</div>
                   <div className="step-content">
-                    <span className="step-time">T+45.0s</span>
-                    <span className="step-text">Grace window concludes; SOS payload dispatched to /api/hardware/sos</span>
+                    <span className="step-time">45s</span>
+                    <span className="step-text">No cancel — SOS alert &amp; coordinates sent</span>
                   </div>
                 </div>
 
@@ -320,8 +319,8 @@ export default function SosInterface({ isVisible = true }) {
                 <div className={`timeline-step ${countdown === 0 ? 'done' : 'pending'}`}>
                   <div className="step-marker">4</div>
                   <div className="step-content">
-                    <span className="step-time">T+45.8s</span>
-                    <span className="step-text">Live location broadcast URL transmitted to 3 trusted contacts</span>
+                    <span className="step-time">46s</span>
+                    <span className="step-text">Live map link reaches your 3 trusted contacts</span>
                   </div>
                 </div>
 
@@ -329,17 +328,17 @@ export default function SosInterface({ isVisible = true }) {
                 <div className={`timeline-step ${countdown === 0 ? 'done' : 'pending'}`}>
                   <div className="step-marker">5</div>
                   <div className="step-content">
-                    <span className="step-time">T+47.0s</span>
-                    <span className="step-text">Haptic feedback navigates user toward nearest registered Safe Haven</span>
+                    <span className="step-time">47s</span>
+                    <span className="step-text">Watch pulses guide you toward nearest Safe Haven</span>
                   </div>
                 </div>
 
                 {/* Step 6 (Conceptual integration) */}
                 <div className="timeline-step conceptual">
-                  <div className="step-marker">6</div>
+                  <div className="step-marker">Next</div>
                   <div className="step-content">
                     <span className="step-time">Future</span>
-                    <span className="step-text">Automated emergency services CAD dispatch (Conceptual Architecture)</span>
+                    <span className="step-text">Direct emergency responder dispatch (Planned)</span>
                   </div>
                 </div>
 
@@ -348,9 +347,9 @@ export default function SosInterface({ isVisible = true }) {
 
             {/* Mandatory Demonstration Safety Notice */}
             <div className="safety-simulation-footer">
-              <span className="footer-warning-pill">SIMULATION ONLY</span>
+              <span className="footer-warning-pill">DEMO ONLY</span>
               <p>
-                This interactive demonstration does not connect to real emergency responders, dial 911, or transmit location data outside your local browser sandbox.
+                Interactive preview only — does not dial 911 or send real GPS alerts outside your browser.
               </p>
             </div>
 

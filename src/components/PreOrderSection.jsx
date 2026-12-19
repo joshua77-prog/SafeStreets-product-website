@@ -58,7 +58,7 @@ export default function PreOrderSection() {
             margin: '0 auto 2.5rem auto',
           }}
         >
-          Register for priority access to the Safe Streets wearable release, developer hardware kits, and community safe haven network updates.
+          Reserve early access for the Safe Streets smartband, hardware developer kits, and local Safe Haven rollout updates.
         </p>
 
         {!submitted ? (

@@ -321,8 +321,7 @@ export default function CinematicVideoSection() {
           </h2>
 
           <p className="cinematic-video-description">
-            Experience how Safe Streets coordinates biomechanical sensor intelligence, instant cellular distress alerts, 
-            and authorized safe-zone guidance the moment an unexpected confrontation occurs.
+            See how your watch catches a sudden grab, confirms real distress, alerts your trusted circle, and lights up safe nearby help — in seconds.
           </p>
         </div>
 
@@ -553,11 +552,10 @@ export default function CinematicVideoSection() {
               <span>FORENSIC WEARABLE ARCHITECTURE</span>
             </div>
             <h3 className="action-headline">
-              FROM SCENARIO TO SUB-MILLIMETER HARDWARE
+              SEE EVERY SENSOR UP CLOSE
             </h3>
             <p className="action-subtext">
-              Inspect the high-resolution 2K macro engineering of the Safe Streets smartband. 
-              Explore its piezoresistive FSR pressure sensor, MPU-6050 6-axis struggle kinematics, and directional haptics.
+              Explore the 2K hardware showcase: grip force sensing, sudden-impact motion tracking, and silent wrist haptics built to protect without drawing attention.
             </p>
           </div>
 

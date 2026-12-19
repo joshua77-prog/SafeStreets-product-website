@@ -17,6 +17,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: calc(var(--nav-clearance, 76px) + 3.2rem) 2.5rem 4.2rem 2.5rem;
   overflow: visible;
   pointer-events: auto;
   user-select: none;
@@ -121,7 +122,8 @@
    -------------------------------------------------------------------------- */
 .smartwatch-camera-rig {
   position: relative;
-  width: min(92vw, 1100px);
+  width: min(90vw, calc((100vh - 220px) * 1.791667), 1040px);
+  width: min(90vw, calc((100dvh - 220px) * 1.791667), 1040px);
   aspect-ratio: 1376 / 768;
   display: flex;
   align-items: center;
@@ -261,15 +263,15 @@
 
 /* --------------------------------------------------------------------------
    5. 3D WATCH FACE SURFACE ANCHOR (SUB-PIXEL PRECISION LOCK)
-   Center: 47.24% X, 44.80% Y | Width: 19.3% | Aspect: 1 / 1.29
+   Center: 46.95% X, 44.40% Y | Width: 19.1% | Aspect: 1 / 1.286
    Angle: 0.8deg | Mathematically centered to physical sapphire bezel
    -------------------------------------------------------------------------- */
 .smartwatch-surface-anchor {
   position: absolute;
-  top: 44.80%;
-  left: 47.24%;
-  width: 19.3%;
-  aspect-ratio: 1 / 1.29;
+  top: 44.40%;
+  left: 46.95%;
+  width: 19.1%;
+  aspect-ratio: 1 / 1.286;
   transform: translate(-50%, -50%) rotate(0.8deg) translateZ(3px);
   transform-origin: 50% 50%;
   pointer-events: auto;
@@ -321,7 +323,7 @@
   justify-content: center;
 }
 
-/* Screen Layers (Stacked & Cross-Faded) */
+/* Screen Layers (Stacked & Cross-Faded via GSAP) */
 .watch-screen-layer {
   position: absolute;
   inset: 0;
@@ -334,7 +336,6 @@
   opacity: 0;
   pointer-events: none;
   transform: scale(0.96);
-  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
 
@@ -902,12 +903,12 @@
    -------------------------------------------------------------------------- */
 .smartwatch-studio-controls {
   position: absolute;
-  bottom: 1.8rem;
+  bottom: 0.9rem;
   left: 50%;
   transform: translateX(-50%);
   z-index: 40;
   pointer-events: auto;
-  max-width: 92vw;
+  max-width: calc(100vw - 5.5rem);
 }
 
 .studio-controls-panel {
@@ -1061,10 +1062,15 @@
 @media (max-width: 640px) {
   .smartwatch-3d-stage {
     perspective: 850px;
+    padding: calc(var(--nav-clearance, 62px) + 3.2rem) 1.5rem 3.8rem 0.75rem;
   }
 
   .smartwatch-camera-rig {
-    width: 96vw;
+    width: min(94vw, calc((100dvh - 220px) * 1.791667));
+  }
+
+  .smartwatch-studio-controls {
+    max-width: 94vw;
   }
 
   .studio-tab-btn span {

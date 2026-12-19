@@ -27,17 +27,17 @@ export default function SafeRouteMap({ isVisible = true }) {
         <div className="map-badge-group">
           <span className="map-live-pill">
             <span className="live-dot" />
-            <span>SAFE STREETS — PREDICT HUD</span>
+            <span>SMART ROUTE PLANNER</span>
           </span>
           <span className="map-sim-badge" title="Data shown is an illustrative simulation">
-            PROTOTYPE DEMONSTRATION
+            INTERACTIVE PREVIEW
           </span>
         </div>
         <h2 className="map-main-heading">
           YOUR JOURNEY, <span className="text-gradient-violet">MADE SAFER.</span>
         </h2>
         <p className="map-subheading">
-          Dynamic multi-criteria routing balances travel speed with verified safe corridors, lit avenues, and emergency safe havens.
+          Pick well-lit streets and verified Safe Havens over dim shortcuts — with gentle wrist buzzes if you drift off-path.
         </p>
       </div>
 
@@ -365,14 +365,14 @@ export default function SafeRouteMap({ isVisible = true }) {
                 <span className="pulse-indicator-dot" style={{ backgroundColor: selectedRoute === 0 ? '#10B981' : '#F59E0B' }} />
                 <span className="summary-title">
                   {selectedRoute === 0 
-                    ? 'Safe Route Selected: Full Guard Protocol' 
-                    : 'Fast Route Selected: Expedited Commute'}
+                    ? 'Safe Route Active — Full Protection' 
+                    : 'Fast Route Active — Shortest Time'}
                 </span>
               </div>
               <p className="summary-detail">
                 {selectedRoute === 0
-                  ? 'Your wrist wearable will gently vibrate if you veer off the verified green corridor, keeping you guided toward 24/7 safe zones.'
-                  : 'Saves 6 minutes by routing through alleyways. Emergency dual-trigger SOS remains active on the wearable at all times.'}
+                  ? 'Your wrist gently buzzes if you leave the lit path, guiding you past 24/7 Safe Havens.'
+                  : 'Saves 6 minutes through quieter streets while keeping wrist SOS monitoring armed.'}
               </p>
             </div>
 
@@ -380,7 +380,7 @@ export default function SafeRouteMap({ isVisible = true }) {
             <div className="demonstration-disclaimer-box">
               <HelpCircle size={13} className="text-slate-500" />
               <span>
-                <strong>Demonstration Mode:</strong> Illustrative sample data modeled after Safe Streets Predict specifications. Real-time routing correlates municipal lighting with crime index feeds.
+                <strong>Demo Preview:</strong> Sample city map scoring streets using street-lighting and safety data.
               </span>
             </div>
 

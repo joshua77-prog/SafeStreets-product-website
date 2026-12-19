@@ -15,51 +15,51 @@ export default function TechSpecsSection() {
   const hardwareFeatures = [
     {
       icon: <Cpu className="text-violet-400" size={24} />,
-      title: "ESP32 Core Microcontroller",
-      subtitle: "Low-Power Dual-Core Processing",
-      description: "Dedicated real-time IoT architecture running customized FreeRTOS firmware with encrypted TLS telemetry and fail-safe hardware watchdog.",
+      title: "ESP32 Brain Inside",
+      subtitle: "Dual-Core Low-Power Chip",
+      description: "Runs real-time safety checks locally on your wrist with encrypted wireless alerts and fail-safe protection.",
       badge: "Firmware v2.4",
       highlight: "240 MHz Clock"
     },
     {
       icon: <Activity className="text-violet-400" size={24} />,
-      title: "MPU-6050 6-Axis Motion Suite",
-      subtitle: "Gyroscopic & Acceleration Forensics",
-      description: "Continuous 3-axis accelerometer and 3-axis gyro tracking. Triggers when kinematic acceleration exceeds the 68.0 m/s² violent disturbance threshold.",
-      badge: "Kinematic Tracking",
-      highlight: "68.0 Threshold"
+      title: "MPU-6050 Motion Sensor",
+      subtitle: "6-Axis Struggle Detection",
+      description: "Tracks speed and tilt constantly — flagging sudden violent jerks above 68.0 m/s².",
+      badge: "Motion Guard",
+      highlight: "68.0 m/s² Trigger"
     },
     {
       icon: <Zap className="text-violet-400" size={24} />,
-      title: "FSR Force-Sensitive Resistor",
-      subtitle: "Tactile Wrist Grip Detection",
-      description: "Embedded piezoresistive sensor calibrated to 1900 ADC threshold. Instantly differentiates accidental touch from forceful grip or abduction struggle.",
-      badge: "Analog Pin 34",
-      highlight: "1900 Level Grip"
+      title: "FSR Grip Pressure Sensor",
+      subtitle: "Forced Grab Detection",
+      description: "Calibrated to 1,900 ADC so forceful wrist grabbing triggers help while everyday bumps don't.",
+      badge: "Pin 34 Sensor",
+      highlight: "1,900 ADC Grip"
     },
     {
       icon: <Compass className="text-violet-400" size={24} />,
-      title: "TinyGPS++ Satellite Engine",
-      subtitle: "Sub-Meter Live Telemetry",
-      description: "Hardware UART serial GPS (RX 16 / TX 17) refreshing coordinates continuously with an offline FIFO queue to protect against cellular dead-zones.",
+      title: "TinyGPS++ Live Tracker",
+      subtitle: "Pinpoint Location + Offline Queue",
+      description: "Continuously locks satellite coordinates and caches telemetry safely if cellular coverage drops.",
       badge: "High Precision",
       highlight: "UART RX16 / TX17"
     },
     {
       icon: <Radio className="text-violet-400" size={24} />,
-      title: "Haptic Deviation Engine",
-      subtitle: "GPIO 25 Transistor Driven",
-      description: "High-torque vibration motor provides directional tactical pulses when drifting from designated Safe Routes, keeping navigation eyes-up and hands-free.",
-      badge: "Silent Alert",
-      highlight: "1000Ω Transistor Base"
+      title: "Silent Wrist Haptics",
+      subtitle: "Hands-Free Turn & Path Buzzes",
+      description: "Sends crisp, quiet vibration pulses whenever you wander away from your chosen Safe Route.",
+      badge: "GPIO 25 Motor",
+      highlight: "Quiet Alerts"
     },
     {
       icon: <Volume2 className="text-violet-400" size={24} />,
-      title: "Acoustic Deterrence Siren",
-      subtitle: "High-Decibel Audible Alert",
-      description: "Buzzer on GPIO 26 triggers upon confirmed distress, emitting a distinct pulsating alarm frequency to disorient threats and attract bystander attention.",
-      badge: "Pin 26 Alarm",
-      highlight: "105 dB Siren"
+      title: "105dB Deterrent Siren",
+      subtitle: "High-Decibel Emergency Alarm",
+      description: "Sounds a loud pulsing alarm when SOS confirms — deterring attackers and calling nearby attention.",
+      badge: "GPIO 26 Buzzer",
+      highlight: "105 dB Output"
     }
   ];
 
@@ -100,9 +100,8 @@ export default function TechSpecsSection() {
             ENGINEERED FOR THE UNEXPECTED.
           </h2>
 
-          <p style={{ color: 'var(--text-secondary)', fontSize: '1.1rem', lineHeight: 1.6 }}>
-            Safe Streets bridges tactile consumer wearability with forensic hardware reliability. 
-            Every sensor in the ESP32 prototype is correlated to eliminate false positives while guaranteeing emergency intervention.
+          <p style={{ color: 'var(--text-secondary)', fontSize: '1.08rem', lineHeight: 1.55 }}>
+            Lightweight enough for everyday wear, smart enough to double-check every signal so real danger never slips past and false alarms stay out.
           </p>
         </div>
 
@@ -141,24 +140,23 @@ export default function TechSpecsSection() {
               <span>15-SECOND EVIDENCE WINDOW</span>
             </div>
             <h3 style={{ fontSize: '1.9rem', marginBottom: '1rem', lineHeight: 1.25 }}>
-              Intelligent Dual-Distress Correlation
+              Two Signals Agree — Zero Guesswork
             </h3>
-            <p style={{ color: '#94a3b8', lineHeight: 1.65, fontSize: '0.98rem', marginBottom: '1.5rem' }}>
-              Unlike simple panic buttons that can be accidentally bumped, Safe Streets features a continuous 15-second algorithmic correlation window. 
-              Distress is confirmed when sudden physical resistance on the <strong>FSR sensor (&gt;1900)</strong> aligns with sudden acceleration peaks on the <strong>MPU-6050 (&gt;68.0 m/s²)</strong>.
+            <p style={{ color: '#94a3b8', lineHeight: 1.6, fontSize: '0.98rem', marginBottom: '1.5rem' }}>
+              Simple panic buttons fail if you can't press them. Inside a 15-second check window, Safe Streets confirms true distress only when a tight wrist grab (<strong>&gt;1,900 ADC</strong>) happens with sudden violent motion (<strong>&gt;68.0 m/s²</strong>).
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', color: '#e2e8f0', fontSize: '0.9rem' }}>
                 <CheckCircle2 size={16} color="#10B981" />
-                <span>Zero false triggers during running, dancing, or routine exercise</span>
+                <span>Won't misfire while running, dancing, or commuting</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', color: '#e2e8f0', fontSize: '0.9rem' }}>
                 <CheckCircle2 size={16} color="#10B981" />
-                <span>45-second discreet cancellation grace window on mobile and wrist</span>
+                <span>45-second one-tap cancel timer right on wrist &amp; phone</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', color: '#e2e8f0', fontSize: '0.9rem' }}>
                 <CheckCircle2 size={16} color="#10B981" />
-                <span>Instant dispatch to /api/hardware/sos with live coordinates and reason code</span>
+                <span>Sends instant GPS location &amp; trigger reason via /api/hardware/sos</span>
               </div>
             </div>
           </div>

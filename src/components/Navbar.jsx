@@ -71,89 +71,21 @@ export default function Navbar() {
   };
 
   return (
-    <header
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
-        scrolled
-          ? 'py-3 bg-[rgba(6,3,12,0.85)] backdrop-blur-md border-b border-[rgba(167,139,250,0.15)] shadow-[0_10px_30px_rgba(0,0,0,0.5)]'
-          : 'py-5 bg-transparent'
-      }`}
-      style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        width: '100%',
-        zIndex: 100,
-        transition: 'all 0.3s ease',
-        background: scrolled ? 'rgba(7, 4, 14, 0.88)' : 'transparent',
-        backdropFilter: scrolled ? 'blur(16px)' : 'none',
-        WebkitBackdropFilter: scrolled ? 'blur(16px)' : 'none',
-        borderBottom: scrolled ? '1px solid rgba(167, 139, 250, 0.16)' : '1px solid transparent',
-        padding: scrolled ? '0.75rem 4vw' : '1.25rem 4vw',
-      }}
-    >
+    <header className={`site-header ${scrolled ? 'scrolled' : ''}`}>
       {/* Accessible skip link for keyboard users */}
       <a href="#main-content" className="skip-link">Skip to main story</a>
 
-      <div
-        style={{
-          maxWidth: '1440px',
-          margin: '0 auto',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-        }}
-      >
+      <div className="site-header-inner">
         {/* Safe Streets Logo */}
-        <a
-          href="#"
-          aria-label="Safe Streets Home"
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.75rem',
-            textDecoration: 'none',
-            color: '#ffffff',
-          }}
-        >
-          <div
-            style={{
-              width: '36px',
-              height: '36px',
-              borderRadius: '10px',
-              background: 'linear-gradient(135deg, #8B5CF6 0%, #4C1D95 100%)',
-              border: '1px solid rgba(196, 181, 253, 0.4)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              boxShadow: '0 0 16px rgba(139, 92, 246, 0.4)',
-            }}
-          >
-            <Shield size={19} color="#ffffff" strokeWidth={2.4} />
+        <a href="#" aria-label="Safe Streets Home" className="header-brand-link">
+          <div className="header-brand-icon">
+            <Shield size={18} color="#ffffff" strokeWidth={2.4} />
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column' }}>
-            <span
-              style={{
-                fontFamily: 'var(--font-heading)',
-                fontSize: '1.15rem',
-                fontWeight: 800,
-                letterSpacing: '-0.02em',
-                lineHeight: 1,
-              }}
-            >
+          <div className="header-brand-text">
+            <span className="header-brand-title">
               SAFE<span style={{ color: 'var(--violet-bright)' }}>STREETS</span>
             </span>
-            <span
-              style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: '0.62rem',
-                color: 'var(--text-muted)',
-                letterSpacing: '0.12em',
-                textTransform: 'uppercase',
-                marginTop: '3px',
-              }}
-            >
-              Intelligent Wearable System
-            </span>
+            <span className="header-brand-sub">Intelligent Wearable System</span>
           </div>
         </a>
 
@@ -164,7 +96,7 @@ export default function Navbar() {
             alignItems: 'center',
             gap: '1rem',
           }}
-          className="hidden-mobile"
+          className="header-telemetry-wrap hidden-mobile"
         >
           <div
             style={{
@@ -190,61 +122,42 @@ export default function Navbar() {
         </div>
 
         {/* Action Controls & Sound Toggle */}
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '1rem',
-          }}
-        >
+        <div className="header-actions">
           {/* Ambient Sound Mode */}
           <button
             onClick={toggleAmbientAudio}
             title={audioActive ? 'Mute Atmospheric Audio' : 'Enable Atmospheric Audio'}
             aria-label={audioActive ? 'Mute Atmospheric Audio' : 'Enable Atmospheric Audio'}
+            className="header-audio-btn"
             style={{
               background: audioActive ? 'rgba(139, 92, 246, 0.25)' : 'rgba(255, 255, 255, 0.05)',
               border: audioActive ? '1px solid #8b5cf6' : '1px solid rgba(255, 255, 255, 0.1)',
-              borderRadius: '50%',
-              width: '38px',
-              height: '38px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              cursor: 'pointer',
               color: audioActive ? '#c4b5fd' : '#94a3b8',
-              transition: 'all 0.2s ease',
             }}
           >
-            {audioActive ? <Volume2 size={16} /> : <VolumeX size={16} />}
+            {audioActive ? <Volume2 size={15} /> : <VolumeX size={15} />}
           </button>
 
           {/* Film Scenario Jump CTA */}
           <button
             onClick={() => scrollToSection('cinematic-showcase')}
-            className="btn-secondary hidden-mobile"
+            className="btn-secondary hidden-mobile header-nav-btn"
             style={{
-              padding: '0.55rem 1.05rem',
-              fontSize: '0.85rem',
               borderColor: 'rgba(167, 139, 250, 0.35)',
-              color: '#c4b5fd'
+              color: '#c4b5fd',
             }}
             id="nav-film-btn"
           >
-            <Film size={14} style={{ marginRight: '5px' }} />
+            <Film size={14} />
             <span>Scenario Film</span>
           </button>
 
           {/* Technology Jump CTA */}
           <button
             onClick={() => scrollToSection('tech-specs')}
-            className="btn-secondary"
-            style={{
-              padding: '0.55rem 1.1rem',
-              fontSize: '0.85rem',
-            }}
+            className="btn-secondary header-nav-btn"
           >
-            <Cpu size={14} style={{ marginRight: '4px' }} />
+            <Cpu size={14} />
             <span>Tech Specs</span>
           </button>
 
@@ -253,7 +166,7 @@ export default function Navbar() {
             onClick={() => {
               const isMobile = window.innerWidth < 768;
               const totalDistance = isMobile ? 5000 : 8000;
-              const target = totalDistance * 0.26;
+              const target = totalDistance * 0.24;
               if (window.__lenis && window.__lenis.scrollTo) {
                 window.__lenis.scrollTo(target, { duration: 1.2 });
               } else {
@@ -263,11 +176,7 @@ export default function Navbar() {
                 });
               }
             }}
-            className="btn-primary"
-            style={{
-              padding: '0.55rem 1.25rem',
-              fontSize: '0.85rem',
-            }}
+            className="btn-primary header-nav-btn"
           >
             <span>Explore Wearable</span>
           </button>

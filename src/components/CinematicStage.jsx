@@ -37,6 +37,7 @@ export default function CinematicStage() {
 
   // Scene 2 & 3 refs (Vizcom-Inspired 3D Smartwatch Showcase)
   const productLayerRef = useRef(null);
+  const productHeaderRef = useRef(null);
   const cameraRigRef = useRef(null);
   const watchChassisRef = useRef(null);
   const shadowRef = useRef(null);
@@ -252,27 +253,33 @@ export default function CinematicStage() {
         .to([annoGpsRef.current, annoSosRef.current, annoSensorsRef.current, annoHapticsRef.current], {
           opacity: 0,
           y: -15,
-          stagger: 0.01,
-          duration: 0.03,
+          stagger: 0.004,
+          duration: 0.02,
           ease: 'power2.in',
         }, 'closeUpApproach')
-        // Sharp Macro Camera Push-In toward OLED Display (47.24% X, 44.80% Y)
+        .to(productHeaderRef.current, {
+          opacity: 0,
+          y: -12,
+          duration: 0.025,
+          ease: 'power2.in',
+        }, 'closeUpApproach')
+        // Sharp Macro Camera Push-In toward OLED Display (46.95% X, 44.40% Y)
         .to(cameraRigRef.current, {
-          scale: isMobile ? 1.55 : 2.15,
-          transformOrigin: '47.24% 44.80%',
-          duration: 0.06,
+          scale: isMobile ? 1.45 : 1.85,
+          transformOrigin: '46.95% 44.40%',
+          duration: 0.055,
           ease: 'power2.inOut',
         }, 'closeUpApproach')
-        // Watch Display Morphs: Standby Screen crossfades into Safe Route HUD
+        // Watch Display Morphs: Standby fades out cleanly before Route HUD fades in
         .to(screenStandbyRef.current, {
           opacity: 0,
           scale: 0.92,
-          duration: 0.03,
+          duration: 0.02,
           ease: 'power2.in',
-        }, 'closeUpApproach+=0.01')
+        }, 'closeUpApproach')
         .fromTo(screenRouteRef.current,
           { opacity: 0, scale: 0.94 },
-          { opacity: 1, scale: 1, duration: 0.04, ease: 'power2.out' },
+          { opacity: 1, scale: 1, duration: 0.03, ease: 'power2.out' },
           'closeUpApproach+=0.02'
         )
 
@@ -337,12 +344,17 @@ export default function CinematicStage() {
           'sosTrigger'
         )
 
-        // Floating Manual Emergency Alert Card Slide-In (0.60 -> 0.70 interactive hold)
-        .addLabel('sosCardReveal', 0.60)
+        // Floating Manual Emergency Alert Card Slide-In (0.59 -> 0.70 interactive hold)
+        .addLabel('sosCardReveal', 0.59)
+        .to(productLayerRef.current, {
+          opacity: 0,
+          duration: 0.03,
+          ease: 'power2.in',
+        }, 'sosCardReveal')
         .fromTo(sosLayerRef.current,
-          { opacity: 0, scale: 0.92, y: 20 },
+          { opacity: 0, scale: 0.94, y: 16 },
           { opacity: 1, scale: 1, y: 0, duration: 0.04, ease: 'power3.out' },
-          'sosCardReveal'
+          'sosCardReveal+=0.01'
         )
 
         // Manual SOS layer fades out (0.70 -> 0.74)
@@ -354,50 +366,48 @@ export default function CinematicStage() {
           duration: 0.04,
           ease: 'power2.in',
         }, 'sosCollapse')
-        .to(productLayerRef.current, {
-          opacity: 0,
-          duration: 0.03,
-        }, 'sosCollapse+=0.01')
 
         // ------------------------------------------------------------------
-        // ACT 5: Dedicated Automatic SOS Section Reveal (0.74 -> 0.90)
+        // ACT 5: Dedicated Automatic SOS Section Reveal (0.74 -> 0.89)
         // ------------------------------------------------------------------
         .addLabel('autoSosReveal', 0.74)
         .fromTo(autoSosLayerRef.current,
-          { opacity: 0, scale: 0.92, y: 20 },
+          { opacity: 0, scale: 0.94, y: 16 },
           { opacity: 1, scale: 1, y: 0, duration: 0.04, ease: 'power3.out' },
           'autoSosReveal'
         )
 
-        // Automatic SOS layer fades out (0.86 -> 0.90)
-        .addLabel('autoSosCollapse', 0.86)
+        // Automatic SOS layer fades out (0.85 -> 0.89)
+        .addLabel('autoSosCollapse', 0.85)
         .to(autoSosLayerRef.current, {
           opacity: 0,
           scale: 0.94,
           y: -15,
-          duration: 0.04,
+          duration: 0.035,
           ease: 'power2.in',
         }, 'autoSosCollapse')
 
         // ------------------------------------------------------------------
-        // ACT 6: Full Safe Arrival Resolution Scene (0.90 -> 1.00)
+        // ACT 6: Full Safe Arrival Resolution Scene (0.885 -> 1.00)
         // ------------------------------------------------------------------
-        .addLabel('safeArrivalScene', 0.90)
+        .addLabel('safeArrivalScene', 0.885)
         .fromTo(safeArrivalLayerRef.current,
           { opacity: 0 },
-          { opacity: 1, duration: 0.05, ease: 'power2.out' },
+          { opacity: 1, duration: 0.04, ease: 'power2.out' },
           'safeArrivalScene'
         )
         .fromTo(safeArrivalWrapperRef.current,
           { scale: 1.06, xPercent: -2 },
-          { scale: 1, xPercent: 0, duration: 0.06, ease: 'power2.out' },
+          { scale: 1, xPercent: 0, duration: 0.045, ease: 'power2.out' },
           'safeArrivalScene'
         )
         .fromTo(safeArrivalContentRef.current,
-          { opacity: 0, x: -40 },
-          { opacity: 1, x: 0, duration: 0.05, ease: 'power3.out' },
-          'safeArrivalScene+=0.01'
-        );
+          { opacity: 0, x: -30 },
+          { opacity: 1, x: 0, duration: 0.04, ease: 'power3.out' },
+          'safeArrivalScene+=0.005'
+        )
+        // Hold final arrival scene cleanly until timeline end (1.00)
+        .to({}, { duration: 0.06 }, 0.94);
 
     }, containerRef);
 
@@ -409,9 +419,17 @@ export default function CinematicStage() {
       const next = !prev;
       if (cameraRigRef.current) {
         gsap.to(cameraRigRef.current, {
-          scale: next ? (window.innerWidth < 768 ? 1.55 : 2.15) : 1,
-          transformOrigin: '47.24% 44.80%',
+          scale: next ? (window.innerWidth < 768 ? 1.45 : 1.85) : 1,
+          transformOrigin: '46.95% 44.40%',
           duration: 0.6,
+          ease: 'power2.inOut',
+        });
+      }
+      if (productHeaderRef.current) {
+        gsap.to(productHeaderRef.current, {
+          opacity: next ? 0 : 1,
+          y: next ? -12 : 0,
+          duration: 0.4,
           ease: 'power2.inOut',
         });
       }
@@ -519,7 +537,7 @@ export default function CinematicStage() {
               {/* Telemetry Status Pill */}
               <div className="hero-status-pill">
                 <span className="status-dot" />
-                <span>INTELLIGENT WEARABLE SAFETY • ESP32 SUITE</span>
+                <span>SMART SAFETY WEARABLE • ALWAYS WATCHING</span>
               </div>
 
               {/* Main Headline */}
@@ -530,8 +548,7 @@ export default function CinematicStage() {
 
               {/* Supporting Text */}
               <p className="hero-description">
-                Intelligent wearable safety. Smarter routes. Help when it matters.
-                Engineered with real-time motion forensics, offline GPS caching, and dual-trigger distress response.
+                Safer lit routes. Hands-free emergency SOS. Instant help for your trusted circle when every second counts.
               </p>
 
               {/* CTA Group */}
@@ -591,22 +608,24 @@ export default function CinematicStage() {
           <div className="product-stage-container">
             
             {/* Subtle Hardware Architecture Narrative Header (Stage 2) */}
-            <div className="product-header-badge">
-              <span className="product-badge-pill">
-                <span className="badge-pulse-dot" />
-                <span>02 // WEARABLE ARCHITECTURE</span>
-              </span>
+            <div ref={productHeaderRef} className="product-header-badge">
+              <div className="product-header-top-row">
+                <span className="product-badge-pill">
+                  <span className="badge-pulse-dot" />
+                  <span>02 // WEARABLE ARCHITECTURE</span>
+                </span>
+                <button 
+                  onClick={() => scrollToSection('cinematic-showcase')}
+                  className="badge-film-link"
+                  id="stage2-film-link"
+                >
+                  <Film size={12} />
+                  <span>Watch Real Incident Scenario</span>
+                </button>
+              </div>
               <h2 className="product-title-subtle">
                 DISCREET HARDWARE. <span className="text-gradient-violet">CONTINUOUS VIGILANCE.</span>
               </h2>
-              <button 
-                onClick={() => scrollToSection('cinematic-showcase')}
-                className="badge-film-link"
-                id="stage2-film-link"
-              >
-                <Film size={12} />
-                <span>Watch Real Incident Scenario</span>
-              </button>
             </div>
 
             {/* Vizcom-Inspired Floating 3D Smartwatch Presentation */}
@@ -635,11 +654,11 @@ export default function CinematicStage() {
                   <div className="annotation-icon-wrap">
                     <Compass size={17} />
                   </div>
-                  <span className="annotation-title">GPS Connectivity</span>
+                  <span className="annotation-title">Live GPS Tracking</span>
                   <span className="annotation-badge">TinyGPS++</span>
                 </div>
                 <p className="annotation-body">
-                  Dual-frequency active satellite positioning. Tracks coordinates with high precision and buffers offline telemetry when cell signals drop.
+                  Locks your live location fast and saves your route offline when signal drops.
                 </p>
               </div>
 
@@ -649,13 +668,13 @@ export default function CinematicStage() {
                   <div className="annotation-icon-wrap" style={{ background: 'rgba(239, 68, 68, 0.15)', borderColor: 'rgba(239, 68, 68, 0.35)', color: '#ef4444' }}>
                     <BellRing size={17} />
                   </div>
-                  <span className="annotation-title">Intelligent SOS</span>
+                  <span className="annotation-title">Instant &amp; Auto SOS</span>
                   <span className="annotation-badge" style={{ background: 'rgba(239, 68, 68, 0.15)', color: '#ef4444', borderColor: 'rgba(239, 68, 68, 0.3)' }}>
-                    Tactile + Auto
+                    2s + Auto
                   </span>
                 </div>
                 <p className="annotation-body">
-                  Physical instant-hold emergency button paired with automated distress trigger. Initiates a 45-second cancellation grace window before dispatching.
+                  Hold the side button or let sensors auto-trigger with a 45s safety cancel timer.
                 </p>
               </div>
 
@@ -665,11 +684,11 @@ export default function CinematicStage() {
                   <div className="annotation-icon-wrap">
                     <Activity size={17} />
                   </div>
-                  <span className="annotation-title">Pressure &amp; Motion</span>
+                  <span className="annotation-title">Grab &amp; Jolt Sensing</span>
                   <span className="annotation-badge">MPU + FSR</span>
                 </div>
                 <p className="annotation-body">
-                  Dual-sensor evidence correlation: MPU-6050 6-axis gyro detects violent acceleration spikes while the FSR sensor registers sudden wrist grip force within 15s.
+                  Checks sudden wrist grip pressure alongside violent jolts inside a 15s window.
                 </p>
               </div>
 
@@ -679,11 +698,11 @@ export default function CinematicStage() {
                   <div className="annotation-icon-wrap">
                     <Radio size={17} />
                   </div>
-                  <span className="annotation-title">Tactile Notifications</span>
-                  <span className="annotation-badge">Haptic Alert</span>
+                  <span className="annotation-title">Haptic Alerts &amp; Siren</span>
+                  <span className="annotation-badge">On-Wrist</span>
                 </div>
                 <p className="annotation-body">
-                  Directional haptic vibration motor pulses if you deviate from your calculated Safe Route, backed by a 105dB acoustic deterrence siren.
+                  Buzzes gently if you wander off your Safe Route, backed by a 105dB deterrent alarm.
                 </p>
               </div>
 
@@ -747,8 +766,7 @@ export default function CinematicStage() {
 
               {/* Supporting Text */}
               <p className="safe-arrival-description">
-                From smarter routes to intelligent alerts, Safe Streets brings personal safety technology closer to everyday life. 
-                Move with total freedom, backed by continuous forensic monitoring and community safe havens.
+                Move with total freedom. Smarter lit routes, discreet sensors, and nearby Safe Havens stay with you — right to your door.
               </p>
 
               {/* CTA Group connecting to valid sections */}
